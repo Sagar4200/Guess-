@@ -302,31 +302,31 @@
   <div class="app">
     <header class="topbar card">
       <div>
-        <h1 style="margin:0;font-size:1.15rem;font-weight:800;">🎯 Guess Duel 3D</h1>
-        <div class="muted" id="otaStatus">OTA: Sagar4200/Guess- • v1.4.0</div>
+        <h1 style="margin:0;font-size:1.15rem;font-weight:800;">Guess Duel 3D</h1>
+        <div class="muted" id="otaStatus">OTA: Sagar4200/Guess- • v1.4.1</div>
       </div>
       <div class="row">
         <span class="pill" id="connPill"><span class="dot" id="connDot"></span><span id="connText">Connecting</span></span>
-        <button class="btn btn-ghost" id="btnOpenHistory">🏆 Win History</button>
-        <button class="btn btn-ghost" id="btnOpenSettings">⚙️ Settings</button>
+        <button class="btn btn-ghost" id="btnOpenHistory">Win History</button>
+        <button class="btn btn-ghost" id="btnOpenSettings">Settings</button>
         <button class="btn btn-danger hidden" id="btnLogout">Logout</button>
       </div>
     </header>
 
-    <!-- 1. LOGIN SECTION (GOOGLE + EMAIL/PASSWORD FOR APK) -->
+    <!-- 1. LOGIN SECTION -->
     <section id="authSection" class="card">
-      <h2>🔐 Login to Guess Duel 3D</h2>
-      <p class="muted">Browser-e Google diye login kor, ar Android APK-te Google ba Email/Password diye direct login korte parbe.</p>
+      <h2>Sign In</h2>
+      <p class="muted">Sign in with Google or continue with Email and Password.</p>
 
       <div class="row" style="margin-top: 12px;">
         <button class="btn btn-green" id="btnGoogleLogin">Continue with Google</button>
       </div>
 
       <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
-        <div class="muted" style="margin-bottom: 8px;">Or Login / Register with Email (Works 100% inside APK):</div>
+        <div class="muted" style="margin-bottom: 8px;">Email and Password</div>
         <div class="grid-2">
-          <input type="email" id="authEmailInput" placeholder="Email (e.g. sagar@gmail.com)" />
-          <input type="password" id="authPassInput" placeholder="Password (min 6 chars)" />
+          <input type="email" id="authEmailInput" placeholder="Email address" />
+          <input type="password" id="authPassInput" placeholder="Password (6+ characters)" />
         </div>
         <div class="row" style="margin-top: 10px;">
           <button class="btn" id="btnEmailLogin">Login with Email</button>
@@ -347,23 +347,23 @@
             <div class="muted" id="profileEmailText">-</div>
           </div>
         </div>
-        <button class="btn btn-ghost" id="btnToggleEditProfile">✏️ Edit Name / Profile</button>
+        <button class="btn btn-ghost" id="btnToggleEditProfile">Edit Profile</button>
       </div>
 
       <div id="profileFormBox" class="hidden" style="margin-top: 14px; background: var(--surface-2); padding: 14px; border-radius: 12px;">
-        <h3 style="margin-top:0;">Add / Edit Profile</h3>
+        <h3 style="margin-top:0;">Edit Profile</h3>
         <div class="grid-2">
           <div>
             <label class="muted">Player Name</label>
             <input type="text" id="profileNameInput" placeholder="Enter your name" maxlength="24" />
           </div>
           <div>
-            <label class="muted">Short Tagline / Bio</label>
-            <input type="text" id="profileBioInput" placeholder="e.g. Number hunter" maxlength="40" />
+            <label class="muted">Bio</label>
+            <input type="text" id="profileBioInput" placeholder="Short bio" maxlength="40" />
           </div>
         </div>
         <div class="row" style="margin-top: 10px;">
-          <button class="btn btn-green" id="btnSaveProfile">💾 Save Profile</button>
+          <button class="btn btn-green" id="btnSaveProfile">Save Profile</button>
           <button class="btn btn-ghost" id="btnCancelProfile">Cancel</button>
         </div>
       </div>
@@ -371,27 +371,27 @@
 
     <!-- 3. LOBBY -->
     <section id="lobbySection" class="card hidden">
-      <h2>🎮 Join Room or Create Room</h2>
+      <h2>Game Lobby</h2>
       <div class="grid-2" style="margin-top: 12px;">
         <div class="card" style="background: var(--surface-2);">
           <h3>Create Room</h3>
-          <p class="muted">Range input/select koro (1-50 ba 1-100). Kichu na dile automatic <strong>1 to 100</strong> hobe.</p>
+          <p class="muted">Select a preset or set a custom range. Default is 1 to 100.</p>
           <div class="row" style="margin-bottom: 8px;">
             <button type="button" class="btn btn-ghost" id="preset50">1 to 50</button>
-            <button type="button" class="btn btn-ghost" id="preset100">1 to 100 (Default)</button>
+            <button type="button" class="btn btn-ghost" id="preset100">1 to 100</button>
           </div>
           <div class="row">
-            <input type="number" id="minRangeInput" placeholder="Min (default 1)" />
-            <input type="number" id="maxRangeInput" placeholder="Max (default 100)" />
+            <input type="number" id="minRangeInput" placeholder="Min (1)" />
+            <input type="number" id="maxRangeInput" placeholder="Max (100)" />
           </div>
-          <button class="btn btn-green" id="btnCreateRoom" style="width: 100%; margin-top: 10px;">+ Create Room</button>
+          <button class="btn btn-green" id="btnCreateRoom" style="width: 100%; margin-top: 10px;">Create Room</button>
         </div>
 
         <div class="card" style="background: var(--surface-2);">
           <h3>Join Room</h3>
-          <p class="muted">6-character room code diye friend-er room-e dhoko.</p>
-          <input type="text" id="joinRoomCodeInput" placeholder="Room Code (e.g. AB12CD)" maxlength="8" style="text-transform: uppercase;" />
-          <button class="btn" id="btnJoinRoom" style="width: 100%; margin-top: 10px;">→ Join Room</button>
+          <p class="muted">Enter a 6-character room code to join a match.</p>
+          <input type="text" id="joinRoomCodeInput" placeholder="Room Code" maxlength="8" style="text-transform: uppercase;" />
+          <button class="btn" id="btnJoinRoom" style="width: 100%; margin-top: 10px;">Join Room</button>
         </div>
       </div>
     </section>
@@ -403,52 +403,52 @@
           <div>
             <h2 style="margin:0;">Room: <span id="roomCodeDisplay" style="color: var(--accent);">------</span></h2>
             <div class="muted">
-              Range: <strong id="roomRangeDisplay">1 – 100</strong> •
+              Range: <strong id="roomRangeDisplay">1 - 100</strong> •
               You: <strong id="myRoleLabel">-</strong> (<span id="myNameLabel">-</span>) •
               Opponent: <strong id="oppNameLabel">Waiting...</strong>
             </div>
           </div>
           <div class="row">
-            <button class="btn btn-ghost" id="btnCopyRoom">📋 Copy Code</button>
-            <button class="btn btn-danger" id="btnLeaveRoom">Exit Room</button>
+            <button class="btn btn-ghost" id="btnCopyRoom">Copy Code</button>
+            <button class="btn btn-danger" id="btnLeaveRoom">Leave Room</button>
           </div>
         </div>
 
         <div id="statusBanner" class="alert-box" style="margin-top: 12px;">
-          Lock your secret number to begin!
+          Lock your secret number to begin.
         </div>
 
         <div class="grid-2" style="margin-top: 14px;">
           <div class="card" style="background: var(--surface-2);">
-            <h3>🔒 Secret Number & Reveal</h3>
+            <h3>Secret Number</h3>
             <div class="row">
-              <input type="number" id="secretNumberInput" placeholder="Your secret number" />
+              <input type="number" id="secretNumberInput" placeholder="Secret number" />
               <button class="btn btn-green" id="btnLockSecret">Lock In</button>
             </div>
             <div class="muted" id="secretStatusText" style="margin-top: 6px;">Not locked yet.</div>
 
             <div style="margin-top: 12px;">
               <button class="btn btn-warn" id="btnRevealMyNumber" style="width: 100%;">
-                👁️ Your Number Reveal
+                Your Number Reveal
               </button>
               <div class="muted" id="revealHintText" style="margin-top: 6px;">
-                Click to reveal your number to opponent. Highlights automatically if guessed!
+                Reveal your secret number to the room.
               </div>
             </div>
           </div>
 
           <div class="card" style="background: var(--surface-2);">
-            <h3>🎯 Guess Opponent's Number</h3>
+            <h3>Guess Number</h3>
             <div class="muted" style="margin-bottom: 6px;">
               Turn: <strong id="turnIndicator">-</strong> • Attempts: <strong id="myAttemptsCount">0</strong> • Timer: <strong id="timerDisplay">--</strong>
             </div>
             <div class="row">
-              <input type="number" id="guessInput" placeholder="Enter your guess" />
+              <input type="number" id="guessInput" placeholder="Enter guess" />
               <button class="btn" id="btnSubmitGuess">Guess</button>
             </div>
             <div class="row" style="margin-top: 10px;">
-              <button type="button" class="btn btn-ghost" id="btnHintUp" style="flex: 1;">⬆️ UP</button>
-              <button type="button" class="btn btn-ghost" id="btnHintDown" style="flex: 1;">⬇️ DOWN</button>
+              <button type="button" class="btn btn-ghost" id="btnHintUp" style="flex: 1;">UP</button>
+              <button type="button" class="btn btn-ghost" id="btnHintDown" style="flex: 1;">DOWN</button>
             </div>
             <div class="muted" id="lastFeedbackText" style="margin-top: 8px;">No guesses yet.</div>
           </div>
@@ -456,11 +456,11 @@
 
         <div class="grid-2" style="margin-top: 14px;">
           <div class="card" style="background: var(--surface-2);">
-            <h4>🔓 Revealed Numbers</h4>
+            <h4>Revealed Numbers</h4>
             <div id="revealedBox" class="muted">No numbers revealed yet.</div>
           </div>
           <div class="card" style="background: var(--surface-2);">
-            <h4>📜 Recent Guesses</h4>
+            <h4>Recent Guesses</h4>
             <div id="guessHistoryList" class="muted">No guess history yet.</div>
           </div>
         </div>
@@ -468,7 +468,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>💬 Live Chat</h3>
+          <h3>Live Chat</h3>
           <div class="muted" id="typingIndicator" style="min-height: 18px; margin-bottom: 6px;"></div>
           <div class="row" style="margin-bottom: 8px;">
             <button type="button" class="btn btn-ghost taunt-btn" data-emoji="😂">😂</button>
@@ -486,11 +486,11 @@
         </div>
 
         <div class="card">
-          <h3>🗺️ Live Location Map</h3>
+          <h3>Live Location Map</h3>
           <div id="map"></div>
           <div class="row" style="margin-top: 10px;">
-            <button class="btn btn-ghost" id="btnShareLocation" style="flex: 1;">📍 Share Live Location</button>
-            <button class="btn btn-ghost" id="btnCheckOta" style="flex: 1;">🔄 Sync GitHub OTA</button>
+            <button class="btn btn-ghost" id="btnShareLocation" style="flex: 1;">Share Location</button>
+            <button class="btn btn-ghost" id="btnCheckOta" style="flex: 1;">Check OTA</button>
           </div>
           <div class="muted" id="locationInfo" style="margin-top: 6px;">Location not shared yet.</div>
         </div>
@@ -502,8 +502,8 @@
   <div class="modal-backdrop" id="historyModal">
     <div class="card modal">
       <div class="row" style="justify-content: space-between;">
-        <h3>🏆 Win History</h3>
-        <button class="btn btn-ghost" id="btnCloseHistory">✕</button>
+        <h3>Win History</h3>
+        <button class="btn btn-ghost" id="btnCloseHistory">Close</button>
       </div>
       <table>
         <thead>
@@ -522,8 +522,8 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="card modal">
       <div class="row" style="justify-content: space-between;">
-        <h3>⚙️ Settings</h3>
-        <button class="btn btn-ghost" id="btnCloseSettings">✕</button>
+        <h3>Settings</h3>
+        <button class="btn btn-ghost" id="btnCloseSettings">Close</button>
       </div>
       <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
         <div>
@@ -550,10 +550,10 @@
         </div>
         <div class="row">
           <label style="flex: 1;"><input type="checkbox" id="settingBlitz" /> 15s Blitz Timer</label>
-          <button class="btn btn-ghost" id="btnManualOta">⚡ Check OTA</button>
+          <button class="btn btn-ghost" id="btnManualOta">Check OTA</button>
         </div>
         <div>
-          <label class="muted">GitHub Pages OTA Base URL</label>
+          <label class="muted">OTA Base URL</label>
           <input type="text" id="settingOtaUrl" placeholder="https://sagar4200.github.io/Guess-/" />
         </div>
       </div>
@@ -603,7 +603,7 @@
     const db = getDatabase(app);
     const googleProvider = new GoogleAuthProvider();
 
-    const LOCAL_VERSION = "1.4.0";
+    const LOCAL_VERSION = "1.4.1";
     const DEFAULT_GITHUB_OTA_URL = "https://sagar4200.github.io/Guess-/";
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const settings = {
@@ -651,7 +651,7 @@
     });
 
     getRedirectResult(auth).catch((err) => {
-      if ($("authStatusMsg")) $("authStatusMsg").textContent = "Redirect error: " + err.message;
+      if ($("authStatusMsg")) $("authStatusMsg").textContent = "Sign-in error: " + err.message;
     });
 
     onAuthStateChanged(auth, async (user) => {
@@ -688,7 +688,7 @@
         });
       } catch (dbErr) {
         playerName = (playerName || user.displayName || user.email?.split("@")[0] || "Player").trim();
-        console.warn("DB sync warning:", dbErr.message);
+        console.warn("Profile sync error:", dbErr.message);
       }
 
       renderProfileSection(user);
@@ -714,10 +714,10 @@
         await signInWithPopup(auth, googleProvider);
       } catch (err) {
         if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-          $("authStatusMsg").textContent = "Redirecting to Google...";
+          $("authStatusMsg").textContent = "Redirecting to Google sign-in...";
           await signInWithRedirect(auth, googleProvider);
         } else {
-          $("authStatusMsg").textContent = `Google Login Error (${err.code}): ${err.message}. Use Email Login below inside APK.`;
+          $("authStatusMsg").textContent = `Google Sign-In Error (${err.code}): ${err.message}`;
         }
       } finally {
         btn.disabled = false;
@@ -762,7 +762,7 @@
       if (!currentUser) return;
       const newName = $("profileNameInput").value.trim();
       const newBio = $("profileBioInput").value.trim();
-      if (!newName) return alert("Player name cannot be empty!");
+      if (!newName) return alert("Player name cannot be empty.");
 
       playerName = newName;
       playerBio = newBio;
@@ -854,17 +854,17 @@
     $("btnJoinRoom").addEventListener("click", async () => {
       if (!currentUser) return;
       const code = $("joinRoomCodeInput").value.trim().toUpperCase();
-      if (!code) return alert("Enter a room code!");
+      if (!code) return alert("Enter a room code.");
 
       const snap = await get(ref(db, `rooms/${code}`));
-      if (!snap.exists()) return alert("Room not found!");
+      if (!snap.exists()) return alert("Room not found.");
       const data = snap.val();
 
       let role = null;
       if (data.players?.p1?.uid === currentUser.uid) role = "p1";
       else if (data.players?.p2?.uid === currentUser.uid) role = "p2";
       else if (!data.players?.p2) role = "p2";
-      else return alert("Room already has 2 players!");
+      else return alert("Room is full.");
 
       await update(ref(db, `rooms/${code}/players/${role}`), {
         uid: currentUser.uid,
@@ -964,23 +964,23 @@
       const min = roomData.range?.min ?? 1;
       const max = roomData.range?.max ?? 100;
 
-      $("roomRangeDisplay").textContent = `${min} – ${max}`;
-      $("oppNameLabel").textContent = opp ? `${opp.name} (${opp.online ? "Online" : "Offline"})` : "Waiting for Player 2...";
+      $("roomRangeDisplay").textContent = `${min} - ${max}`;
+      $("oppNameLabel").textContent = opp ? `${opp.name} (${opp.online ? "Online" : "Offline"})` : "Waiting for opponent...";
       $("myAttemptsCount").textContent = me.attempts || 0;
 
       $("secretStatusText").textContent = me.locked && me.secret !== null
-        ? `Locked (${me.secret}) — hidden from opponent.`
-        : `Choose a number between ${min} and ${max} and lock in.`;
+        ? `Locked (${me.secret})`
+        : `Choose a number between ${min} and ${max}.`;
 
       const myNumberWasGuessed = roomData.guessedTargetRole === myRole;
       const revealBtn = $("btnRevealMyNumber");
       revealBtn.classList.toggle("btn-reveal-alert", Boolean(myNumberWasGuessed));
       if (myNumberWasGuessed) {
-        revealBtn.textContent = "🚨 Your Number Guessed! Click to Reveal to Winner";
-        $("revealHintText").textContent = "Opponent tor number guess koreche! Click korle winner-er kache reveal hobe.";
+        revealBtn.textContent = "Number Guessed — Click to Reveal";
+        $("revealHintText").textContent = "Your number was guessed. Click to reveal.";
       } else {
-        revealBtn.textContent = "👁️ Your Number Reveal";
-        $("revealHintText").textContent = "Click to reveal your number to opponent.";
+        revealBtn.textContent = "Your Number Reveal";
+        $("revealHintText").textContent = "Reveal your secret number to the room.";
       }
 
       const revLines = [];
@@ -999,7 +999,7 @@
 
       const bothLocked = Boolean(me.locked && opp && opp.locked);
       const isMyTurn = roomData.turn === myRole;
-      $("turnIndicator").textContent = bothLocked ? (isMyTurn ? "YOUR TURN" : `${opp.name}'s Turn`) : "Waiting for lock";
+      $("turnIndicator").textContent = bothLocked ? (isMyTurn ? "YOUR TURN" : `${opp.name}'s Turn`) : "Waiting";
 
       const banner = $("statusBanner");
       banner.classList.remove("alert-wrong", "alert-win");
@@ -1008,17 +1008,17 @@
         banner.classList.add("alert-win");
         const iWon = roomData.winnerRole === myRole;
         banner.innerHTML = iWon
-          ? `🎉 <strong>You Won!</strong> You guessed <strong>${escapeHtml(opp?.name || "Opponent")}</strong>'s number!`
-          : `💥 <strong>${escapeHtml(roomData.winnerName || "Opponent")}</strong> guessed your number! Click the highlighted <strong>Your Number Reveal</strong> button.`;
+          ? `<strong>You Won!</strong> You guessed <strong>${escapeHtml(opp?.name || "Opponent")}</strong>'s number.`
+          : `<strong>${escapeHtml(roomData.winnerName || "Opponent")}</strong> guessed your number.`;
       } else if (roomData.lastFeedback && roomData.lastFeedback.targetRole === myRole) {
         banner.classList.add("alert-wrong");
-        banner.innerHTML = `❌ <strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> (Wrong!) → Secret is <strong>${roomData.lastFeedback.direction}</strong>`;
+        banner.innerHTML = `<strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> → <strong>${roomData.lastFeedback.direction}</strong>`;
       } else if (roomData.lastFeedback) {
-        banner.innerHTML = `📌 <strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> → <strong>${roomData.lastFeedback.direction}</strong>`;
+        banner.innerHTML = `<strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> → <strong>${roomData.lastFeedback.direction}</strong>`;
       } else if (!bothLocked) {
-        banner.textContent = `Lock your secret number (${min}–${max}). Opponent: ${opp?.locked ? "Locked ✅" : "Waiting..."}`;
+        banner.textContent = `Lock your number (${min}-${max}). Opponent: ${opp?.locked ? "Locked" : "Waiting"}`;
       } else {
-        banner.textContent = isMyTurn ? "🎯 Your turn to guess!" : `⏳ Waiting for ${opp.name}...`;
+        banner.textContent = isMyTurn ? "Your turn to guess." : `Waiting for ${opp.name}...`;
       }
 
       setupBlitzTimer(bothLocked && roomData.status === "playing", isMyTurn);
@@ -1053,7 +1053,7 @@
       const max = roomData.range?.max ?? 100;
       const num = parseInt($("secretNumberInput").value, 10);
       if (!Number.isFinite(num) || num < min || num > max) {
-        return alert(`Enter a number between ${min} and ${max}!`);
+        return alert(`Enter a number between ${min} and ${max}.`);
       }
 
       await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), {
@@ -1077,21 +1077,21 @@
 
     $("btnSubmitGuess").addEventListener("click", async () => {
       if (!currentRoomCode || !myRole || !roomData) return;
-      if (roomData.status === "won") return alert("Round already won!");
-      if (roomData.turn !== myRole) return alert("Not your turn!");
+      if (roomData.status === "won") return alert("Round already won.");
+      if (roomData.turn !== myRole) return alert("Not your turn.");
 
       const oppRole = myRole === "p1" ? "p2" : "p1";
       const opp = roomData.players?.[oppRole];
       const me = roomData.players?.[myRole];
       if (!me?.locked || !opp?.locked || opp.secret === null) {
-        return alert("Both players must lock secret numbers first!");
+        return alert("Both players must lock secret numbers first.");
       }
 
       const min = roomData.range?.min ?? 1;
       const max = roomData.range?.max ?? 100;
       const guess = parseInt($("guessInput").value, 10);
       if (!Number.isFinite(guess) || guess < min || guess > max) {
-        return alert(`Guess must be between ${min} and ${max}!`);
+        return alert(`Guess must be between ${min} and ${max}.`);
       }
 
       const newAttempts = (me.attempts || 0) + 1;
@@ -1108,7 +1108,7 @@
             guesserName: playerName,
             targetRole: oppRole,
             guess,
-            direction: "EXACT MATCH!"
+            direction: "EXACT MATCH"
           }
         });
         await recordWinStat(currentUser.uid, playerName, opp.secret, newAttempts);
@@ -1140,7 +1140,7 @@
       await push(ref(db, `rooms/${currentRoomCode}/chat`), {
         senderUid: currentUser.uid,
         senderName: playerName,
-        text: `Hint: ${dir === "UP" ? "⬆️ UP" : "⬇️ DOWN"}`,
+        text: `Hint: ${dir}`,
         ts: Date.now()
       });
     }
@@ -1149,7 +1149,7 @@
       if (!currentRoomCode || !myRole || !roomData) return;
       const mySecret = roomData.players?.[myRole]?.secret;
       if (mySecret === null || mySecret === undefined) {
-        return alert("Lock a secret number first!");
+        return alert("Lock a secret number first.");
       }
 
       const wasGuessed = roomData.guessedTargetRole === myRole;
@@ -1161,9 +1161,7 @@
       await push(ref(db, `rooms/${currentRoomCode}/chat`), {
         senderUid: currentUser.uid,
         senderName: playerName,
-        text: wasGuessed
-          ? `🔓 Revealed secret number: ${mySecret} (Win confirmed!)`
-          : `🔓 Revealed my secret number: ${mySecret}`,
+        text: `Revealed secret number: ${mySecret}`,
         ts: Date.now()
       });
       playTone(740, 0.16);
@@ -1201,7 +1199,7 @@
       onValue(ref(db, "recentMatches"), (snap) => {
         const matches = Object.values(snap.val() || {}).slice(-8).reverse();
         $("recentMatchesList").innerHTML = matches.length
-          ? matches.map((m) => `<div>🏆 <strong>${escapeHtml(m.winnerName)}</strong> won in <strong>${m.attempts}</strong> tries (Number: <strong>${m.secretNumber}</strong>)</div>`).join("")
+          ? matches.map((m) => `<div><strong>${escapeHtml(m.winnerName)}</strong> won in <strong>${m.attempts}</strong> tries (Number: <strong>${m.secretNumber}</strong>)</div>`).join("")
           : "No matches yet.";
       });
     }
@@ -1281,7 +1279,7 @@
     }
 
     $("btnShareLocation").addEventListener("click", () => {
-      if (!navigator.geolocation) return alert("Geolocation not supported!");
+      if (!navigator.geolocation) return alert("Geolocation not supported.");
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           const { latitude, longitude } = pos.coords;
