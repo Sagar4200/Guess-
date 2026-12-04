@@ -1,0 +1,9 @@
+{
+  "appId": "com.sagar4200.guessduel3d",
+  "appName": "Guess Duel 3D",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}
