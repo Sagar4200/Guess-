@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Guess Duel 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b33;
+      --surface-2: #1b2647;
+      --text: #f4f7ff;
+      --muted: #9aa7cc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.12);
+      --font-main: 'Inter', system-ui, sans-serif;
+      --font-scale: 1;
+      --depth-y: 5px;
+      --radius: 16px;
+    }
+
+    body[data-theme="whatsapp-dark"] {
+      --bg: #0b141a;
+      --surface: #111b21;
+      --surface-2: #202c33;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --accent: #00a884;
+      --accent-2: #25d366;
+    }
+
+    body[data-theme="sunset"] {
+      --bg: #1a0f1c;
+      --surface: #29162d;
+      --surface-2: #3b2040;
+      --text: #fff5f7;
+      --muted: #d4a5b5;
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+    }
+
+    body[data-theme="light"] {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #16a34a;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+
+    body[data-font="poppins"] { --font-main: 'Poppins', sans-serif; }
+    body[data-font="mono"] { --font-main: 'JetBrains Mono', monospace; }
+    body[data-font="pixel"] { --font-main: 'Press Start 2P', monospace; --font-scale: 0.82; }
+    body[data-3d="off"] { --depth-y: 0px; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      font-size: calc(15px * var(--font-scale));
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 var(--depth-y) 0 rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 var(--depth-y) 0 rgba(0, 0, 0, 0.38);
+      transform: translateY(0);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(var(--depth-y));
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38);
+    }
+
+    .btn-green { background: var(--accent-2); color: #06210f; }
+    .btn-warn { background: var(--warn); color: #1f1400; }
+    .btn-danger { background: var(--danger); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-reveal-alert {
+      background: linear-gradient(135deg, #f59e0b, #ef4444) !important;
+      color: #ffffff !important;
+      animation: pulseGlow 1.1s infinite alternate;
+      border: 2px solid #fde047;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 var(--depth-y) 0 #7f1d1d, 0 0 12px rgba(245, 158, 11, 0.65); }
+      to { box-shadow: 0 var(--depth-y) 0 #7f1d1d, 0 0 24px rgba(239, 68, 68, 0.95); }
+    }
+
+    input, select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    .dot.offline { background: #ef4444; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .alert-wrong { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); }
+    .alert-win { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.5); }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      height: 320px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .msg.me {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #06131f;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.them {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-meta { font-size: 0.68rem; opacity: 0.75; margin-top: 3px; display: block; }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    #map { width: 100%; height: 250px; border-radius: 12px; border: 1px solid var(--border); z-index: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; }
+
+    .floating-emoji {
+      position: fixed;
+      bottom: 85px;
+      right: 24px;
+      font-size: 2.4rem;
+      pointer-events: none;
+      z-index: 1000;
+      animation: floatUp 1.5s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-130px) scale(1.35); }
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--surface-2);
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  </style>
+</head>
+<body data-theme="dark" data-font="inter" data-3d="on">
+  <div class="app">
+    <header class="topbar card">
+      <div>
+        <h1 style="margin:0;font-size:1.15rem;font-weight:800;">🎯 Guess Duel 3D</h1>
+        <div class="muted" id="otaStatus">OTA: Checking Sagar4200/Guess-... • v1.3.0</div>
+      </div>
+      <div class="row">
+        <span class="pill" id="connPill"><span class="dot" id="connDot"></span><span id="connText">Connecting</span></span>
+        <button class="btn btn-ghost" id="btnOpenHistory">🏆 Win History</button>
+        <button class="btn btn-ghost" id="btnOpenSettings">⚙️ Settings</button>
+        <button class="btn btn-danger hidden" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <!-- 1. GOOGLE AUTH -->
+    <section id="authSection" class="card">
+      <h2>🔐 Google Login</h2>
+      <p class="muted">Google authentication diye login kor, tarpor Profile Section-e name/bio edit kore Room-e dhukte parbe.</p>
+      <div class="row" style="margin-top: 12px;">
+        <button class="btn btn-green" id="btnGoogleLogin">Continue with Google</button>
+      </div>
+    </section>
+
+    <!-- 2. PROFILE SECTION -->
+    <section id="profileSection" class="card hidden">
+      <div class="row" style="justify-content: space-between;">
+        <div class="row">
+          <img id="profileAvatar" class="avatar" src="" alt="Avatar" />
+          <div>
+            <h2 style="margin:0;" id="profileDisplayHeading">Player Profile</h2>
+            <div class="muted" id="profileEmailText">-</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="btnToggleEditProfile">✏️ Edit Name / Profile</button>
+      </div>
+
+      <div id="profileFormBox" class="hidden" style="margin-top: 14px; background: var(--surface-2); padding: 14px; border-radius: 12px;">
+        <h3 style="margin-top:0;">Add / Edit Profile</h3>
+        <div class="grid-2">
+          <div>
+            <label class="muted">Player Name</label>
+            <input type="text" id="profileNameInput" placeholder="Enter your name" maxlength="24" />
+          </div>
+          <div>
+            <label class="muted">Short Tagline / Bio</label>
+            <input type="text" id="profileBioInput" placeholder="e.g. Number hunter" maxlength="40" />
+          </div>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <button class="btn btn-green" id="btnSaveProfile">💾 Save Profile</button>
+          <button class="btn btn-ghost" id="btnCancelProfile">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LOBBY -->
+    <section id="lobbySection" class="card hidden">
+      <h2>🎮 Join Room or Create Room</h2>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div class="card" style="background: var(--surface-2);">
+          <h3>Create Room</h3>
+          <p class="muted">Range input/select koro (`1–50` ba `1–100`). Kichu na dile automatic <strong>1 to 100</strong> hobe.</p>
+          <div class="row" style="margin-bottom: 8px;">
+            <button type="button" class="btn btn-ghost" id="preset50">1 to 50</button>
+            <button type="button" class="btn btn-ghost" id="preset100">1 to 100 (Default)</button>
+          </div>
+          <div class="row">
+            <input type="number" id="minRangeInput" placeholder="Min (default 1)" />
+            <input type="number" id="maxRangeInput" placeholder="Max (default 100)" />
+          </div>
+          <button class="btn btn-green" id="btnCreateRoom" style="width: 100%; margin-top: 10px;">+ Create Room</button>
+        </div>
+
+        <div class="card" style="background: var(--surface-2);">
+          <h3>Join Room</h3>
+          <p class="muted">6-character room code diye friend-er room-e dhoko.</p>
+          <input type="text" id="joinRoomCodeInput" placeholder="Room Code (e.g. AB12CD)" maxlength="8" style="text-transform: uppercase;" />
+          <button class="btn" id="btnJoinRoom" style="width: 100%; margin-top: 10px;">→ Join Room</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GAME ROOM -->
+    <section id="roomSection" class="hidden">
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h2 style="margin:0;">Room: <span id="roomCodeDisplay" style="color: var(--accent);">------</span></h2>
+            <div class="muted">
+              Range: <strong id="roomRangeDisplay">1 – 100</strong> •
+              You: <strong id="myRoleLabel">-</strong> (<span id="myNameLabel">-</span>) •
+              Opponent: <strong id="oppNameLabel">Waiting...</strong>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost" id="btnCopyRoom">📋 Copy Code</button>
+            <button class="btn btn-danger" id="btnLeaveRoom">Exit Room</button>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="alert-box" style="margin-top: 12px;">
+          Lock your secret number to begin!
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card" style="background: var(--surface-2);">
+            <h3>🔒 Secret Number & Reveal</h3>
+            <div class="row">
+              <input type="number" id="secretNumberInput" placeholder="Your secret number" />
+              <button class="btn btn-green" id="btnLockSecret">Lock In</button>
+            </div>
+            <div class="muted" id="secretStatusText" style="margin-top: 6px;">Not locked yet.</div>
+
+            <div style="margin-top: 12px;">
+              <button class="btn btn-warn" id="btnRevealMyNumber" style="width: 100%;">
+                👁️ Your Number Reveal
+              </button>
+              <div class="muted" id="revealHintText" style="margin-top: 6px;">
+                Click to reveal your number to opponent. Highlights automatically if guessed!
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--surface-2);">
+            <h3>🎯 Guess Opponent's Number</h3>
+            <div class="muted" style="margin-bottom: 6px;">
+              Turn: <strong id="turnIndicator">-</strong> • Attempts: <strong id="myAttemptsCount">0</strong> • Timer: <strong id="timerDisplay">--</strong>
+            </div>
+            <div class="row">
+              <input type="number" id="guessInput" placeholder="Enter your guess" />
+              <button class="btn" id="btnSubmitGuess">Guess</button>
+            </div>
+            <div class="row" style="margin-top: 10px;">
+              <button type="button" class="btn btn-ghost" id="btnHintUp" style="flex: 1;">⬆️ UP</button>
+              <button type="button" class="btn btn-ghost" id="btnHintDown" style="flex: 1;">⬇️ DOWN</button>
+            </div>
+            <div class="muted" id="lastFeedbackText" style="margin-top: 8px;">No guesses yet.</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card" style="background: var(--surface-2);">
+            <h4>🔓 Revealed Numbers</h4>
+            <div id="revealedBox" class="muted">No numbers revealed yet.</div>
+          </div>
+          <div class="card" style="background: var(--surface-2);">
+            <h4>📜 Recent Guesses</h4>
+            <div id="guessHistoryList" class="muted">No guess history yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>💬 Live Chat</h3>
+          <div class="muted" id="typingIndicator" style="min-height: 18px; margin-bottom: 6px;"></div>
+          <div class="row" style="margin-bottom: 8px;">
+            <button type="button" class="btn btn-ghost taunt-btn" data-emoji="😂">😂</button>
+            <button type="button" class="btn btn-ghost taunt-btn" data-emoji="🔥">🔥</button>
+            <button type="button" class="btn btn-ghost taunt-btn" data-emoji="😱">😱</button>
+            <button type="button" class="btn btn-ghost taunt-btn" data-emoji="🤔">🤔</button>
+          </div>
+          <div class="chat-box">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-bar">
+              <input type="text" id="chatInput" placeholder="Type a message..." />
+              <button class="btn btn-green" id="btnSendChat">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🗺️ Live Location Map</h3>
+          <div id="map"></div>
+          <div class="row" style="margin-top: 10px;">
+            <button class="btn btn-ghost" id="btnShareLocation" style="flex: 1;">📍 Share Live Location</button>
+            <button class="btn btn-ghost" id="btnCheckOta" style="flex: 1;">🔄 Sync GitHub OTA</button>
+          </div>
+          <div class="muted" id="locationInfo" style="margin-top: 6px;">Location not shared yet.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- WIN HISTORY MODAL -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="card modal">
+      <div class="row" style="justify-content: space-between;">
+        <h3>🏆 Win History</h3>
+        <button class="btn btn-ghost" id="btnCloseHistory">✕</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Player</th><th>Total Wins</th><th>Last Win</th></tr>
+        </thead>
+        <tbody id="winStatsBody">
+          <tr><td colspan="3" class="muted">No wins yet.</td></tr>
+        </tbody>
+      </table>
+      <h4 style="margin-top: 14px;">Recent Matches</h4>
+      <div id="recentMatchesList" class="muted">No matches yet.</div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="card modal">
+      <div class="row" style="justify-content: space-between;">
+        <h3>⚙️ Settings</h3>
+        <button class="btn btn-ghost" id="btnCloseSettings">✕</button>
+      </div>
+      <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+        <div>
+          <label class="muted">Theme</label>
+          <select id="settingTheme">
+            <option value="dark">Cyber Neon Dark</option>
+            <option value="whatsapp-dark">WhatsApp Dark</option>
+            <option value="sunset">Warm Sunset</option>
+            <option value="light">Clean Light</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">Font Style</label>
+          <select id="settingFont">
+            <option value="inter">Inter</option>
+            <option value="poppins">Poppins</option>
+            <option value="mono">JetBrains Mono</option>
+            <option value="pixel">Press Start 2P</option>
+          </select>
+        </div>
+        <div class="row">
+          <label style="flex: 1;"><input type="checkbox" id="setting3D" checked /> 3D Buttons</label>
+          <label style="flex: 1;"><input type="checkbox" id="settingSound" checked /> Sound SFX</label>
+        </div>
+        <div class="row">
+          <label style="flex: 1;"><input type="checkbox" id="settingBlitz" /> 15s Blitz Timer</label>
+          <button class="btn btn-ghost" id="btnManualOta">⚡ Check OTA</button>
+        </div>
+        <div>
+          <label class="muted">GitHub Pages OTA Base URL</label>
+          <input type="text" id="settingOtaUrl" placeholder="https://sagar4200.github.io/Guess-/" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      push,
+      update,
+      onValue,
+      onDisconnect,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBfZldCzFoX_NWE3HLHKObLfvNFGC6aJAo",
+      authDomain: "guess-game-with-location.firebaseapp.com",
+      databaseURL: "https://guess-game-with-location-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "guess-game-with-location",
+      storageBucket: "guess-game-with-location.firebasestorage.app",
+      messagingSenderId: "698269413662",
+      appId: "1:698269413662:web:1159544fcf0c4be7ab990f",
+      measurementId: "G-5ELVBYXKZT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const LOCAL_VERSION = "1.3.0";
+    const DEFAULT_GITHUB_OTA_URL = "https://sagar4200.github.io/Guess-/";
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const settings = {
+      sound: localStorage.getItem("gd_sound") !== "false",
+      blitz: localStorage.getItem("gd_blitz") === "true",
+      otaUrl: localStorage.getItem("gd_ota_url") || DEFAULT_GITHUB_OTA_URL
+    };
+
+    function playTone(freq = 520, duration = 0.12, type = "sine") {
+      if (!settings.sound) return;
+      try {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    let currentUser = null;
+    let playerName = localStorage.getItem("gd_player_name") || "";
+    let playerBio = localStorage.getItem("gd_player_bio") || "";
+    let currentRoomCode = null;
+    let myRole = null;
+    let roomData = null;
+    let roomUnsub = null;
+    let chatUnsub = null;
+    let statsUnsub = null;
+    let blitzInterval = null;
+    let mapInstance = null;
+    let markersByRole = {};
+
+    const $ = (id) => document.getElementById(id);
+
+    onValue(ref(db, ".info/connected"), (snap) => {
+      const ok = Boolean(snap.val());
+      $("connDot").classList.toggle("offline", !ok);
+      $("connText").textContent = ok ? "Live RTDB" : "Offline";
+    });
+
+    getRedirectResult(auth).catch(() => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        $("authSection").classList.remove("hidden");
+        $("profileSection").classList.add("hidden");
+        $("lobbySection").classList.add("hidden");
+        $("roomSection").classList.add("hidden");
+        $("btnLogout").classList.add("hidden");
+        return;
+      }
+
+      $("btnLogout").classList.remove("hidden");
+      $("authSection").classList.add("hidden");
+
+      const snap = await get(ref(db, `users/${user.uid}`));
+      const dbUser = snap.exists() ? snap.val() : null;
+
+      playerName = (dbUser?.name || playerName || user.displayName || "Player").trim();
+      playerBio = (dbUser?.bio || playerBio || "").trim();
+
+      localStorage.setItem("gd_player_name", playerName);
+      localStorage.setItem("gd_player_bio", playerBio);
+
+      await set(ref(db, `users/${user.uid}`), {
+        uid: user.uid,
+        name: playerName,
+        bio: playerBio,
+        email: user.email || "",
+        photoURL: user.photoURL || "",
+        updatedAt: serverTimestamp()
+      });
+
+      renderProfileSection(user);
+      $("profileSection").classList.remove("hidden");
+      $("lobbySection").classList.remove("hidden");
+      subscribeWinStats();
+    });
+
+    function renderProfileSection(user) {
+      $("profileDisplayHeading").textContent = `${playerName}${playerBio ? " • " + playerBio : ""}`;
+      $("profileEmailText").textContent = user.email || user.uid;
+      $("profileAvatar").src = user.photoURL || "https://via.placeholder.com/46?text=P";
+      $("profileNameInput").value = playerName;
+      $("profileBioInput").value = playerBio;
+    }
+
+    $("btnGoogleLogin").addEventListener("click", async () => {
+      playTone(600, 0.1);
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+          await signInWithRedirect(auth, googleProvider);
+        } else {
+          alert("Login error: " + err.message);
+        }
+      }
+    });
+
+    $("btnToggleEditProfile").addEventListener("click", () => {
+      $("profileNameInput").value = playerName;
+      $("profileBioInput").value = playerBio;
+      $("profileFormBox").classList.toggle("hidden");
+    });
+
+    $("btnCancelProfile").addEventListener("click", () => {
+      $("profileFormBox").classList.add("hidden");
+    });
+
+    $("btnSaveProfile").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const newName = $("profileNameInput").value.trim();
+      const newBio = $("profileBioInput").value.trim();
+      if (!newName) return alert("Player name cannot be empty!");
+
+      playerName = newName;
+      playerBio = newBio;
+      localStorage.setItem("gd_player_name", playerName);
+      localStorage.setItem("gd_player_bio", playerBio);
+
+      await update(ref(db, `users/${currentUser.uid}`), {
+        name: playerName,
+        bio: playerBio,
+        updatedAt: serverTimestamp()
+      });
+
+      if (currentRoomCode && myRole) {
+        await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), { name: playerName });
+      }
+
+      renderProfileSection(currentUser);
+      $("profileFormBox").classList.add("hidden");
+      playTone(720, 0.12);
+    });
+
+    $("btnLogout").addEventListener("click", async () => {
+      await leaveCurrentRoom();
+      await signOut(auth);
+    });
+
+    $("preset50").addEventListener("click", () => {
+      $("minRangeInput").value = 1;
+      $("maxRangeInput").value = 50;
+    });
+
+    $("preset100").addEventListener("click", () => {
+      $("minRangeInput").value = 1;
+      $("maxRangeInput").value = 100;
+    });
+
+    function parseRange() {
+      const rMin = parseInt($("minRangeInput").value, 10);
+      const rMax = parseInt($("maxRangeInput").value, 10);
+      let min = Number.isFinite(rMin) ? rMin : 1;
+      let max = Number.isFinite(rMax) ? rMax : 100;
+      if (min >= max) {
+        min = 1;
+        max = 100;
+      }
+      return { min, max };
+    }
+
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    $("btnCreateRoom").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const range = parseRange();
+      const code = generateRoomCode();
+
+      await set(ref(db, `rooms/${code}`), {
+        code,
+        range,
+        turn: "p1",
+        status: "locking",
+        winnerRole: null,
+        winnerName: null,
+        guessedTargetRole: null,
+        lastFeedback: null,
+        players: {
+          p1: {
+            uid: currentUser.uid,
+            name: playerName,
+            secret: null,
+            locked: false,
+            attempts: 0,
+            revealedToOpponent: false,
+            wonRevealClicked: false,
+            online: true
+          },
+          p2: null
+        },
+        createdAt: serverTimestamp()
+      });
+
+      enterRoom(code, "p1");
+    });
+
+    $("btnJoinRoom").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const code = $("joinRoomCodeInput").value.trim().toUpperCase();
+      if (!code) return alert("Enter a room code!");
+
+      const snap = await get(ref(db, `rooms/${code}`));
+      if (!snap.exists()) return alert("Room not found!");
+      const data = snap.val();
+
+      let role = null;
+      if (data.players?.p1?.uid === currentUser.uid) role = "p1";
+      else if (data.players?.p2?.uid === currentUser.uid) role = "p2";
+      else if (!data.players?.p2) role = "p2";
+      else return alert("Room already has 2 players!");
+
+      await update(ref(db, `rooms/${code}/players/${role}`), {
+        uid: currentUser.uid,
+        name: playerName,
+        locked: data.players?.[role]?.locked || false,
+        secret: data.players?.[role]?.secret ?? null,
+        attempts: data.players?.[role]?.attempts || 0,
+        revealedToOpponent: data.players?.[role]?.revealedToOpponent || false,
+        wonRevealClicked: data.players?.[role]?.wonRevealClicked || false,
+        online: true
+      });
+
+      enterRoom(code, role);
+    });
+
+    function enterRoom(code, role) {
+      currentRoomCode = code;
+      myRole = role;
+      $("lobbySection").classList.add("hidden");
+      $("roomSection").classList.remove("hidden");
+      $("roomCodeDisplay").textContent = code;
+      $("myRoleLabel").textContent = role.toUpperCase();
+      $("myNameLabel").textContent = playerName;
+
+      initMapOnce();
+
+      const presenceRef = ref(db, `rooms/${code}/players/${role}/online`);
+      onDisconnect(presenceRef).set(false);
+      set(presenceRef, true);
+
+      if (roomUnsub) roomUnsub();
+      roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
+        if (!snap.exists()) return;
+        roomData = snap.val();
+        renderRoomUI();
+      });
+
+      if (chatUnsub) chatUnsub();
+      chatUnsub = onValue(ref(db, `rooms/${code}/chat`), (snap) => {
+        renderChat(snap.val() || {});
+      });
+
+      onValue(ref(db, `rooms/${code}/typing`), (snap) => {
+        const typ = snap.val() || {};
+        const oppRole = myRole === "p1" ? "p2" : "p1";
+        if (typ[oppRole]) {
+          $("typingIndicator").textContent = `${roomData?.players?.[oppRole]?.name || "Opponent"} is typing...`;
+        } else {
+          $("typingIndicator").textContent = "";
+        }
+      });
+
+      onValue(ref(db, `rooms/${code}/taunts`), (snap) => {
+        const taunts = snap.val();
+        if (!taunts) return;
+        const list = Object.values(taunts);
+        const latest = list[list.length - 1];
+        if (latest && latest.senderUid !== currentUser.uid && Date.now() - latest.ts < 3000) {
+          spawnFloatingEmoji(latest.emoji);
+          playTone(780, 0.09, "triangle");
+        }
+      });
+
+      onValue(ref(db, `rooms/${code}/locations`), (snap) => {
+        renderMapMarkers(snap.val() || {});
+      });
+    }
+
+    async function leaveCurrentRoom() {
+      if (blitzInterval) clearInterval(blitzInterval);
+      if (currentRoomCode && myRole) {
+        await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), { online: false });
+      }
+      currentRoomCode = null;
+      myRole = null;
+      roomData = null;
+    }
+
+    $("btnLeaveRoom").addEventListener("click", async () => {
+      await leaveCurrentRoom();
+      $("roomSection").classList.add("hidden");
+      $("lobbySection").classList.remove("hidden");
+    });
+
+    $("btnCopyRoom").addEventListener("click", () => {
+      if (!currentRoomCode) return;
+      navigator.clipboard?.writeText(currentRoomCode);
+      playTone(660, 0.08);
+      alert("Room code copied: " + currentRoomCode);
+    });
+
+    function renderRoomUI() {
+      if (!roomData || !myRole) return;
+      const oppRole = myRole === "p1" ? "p2" : "p1";
+      const me = roomData.players?.[myRole] || {};
+      const opp = roomData.players?.[oppRole] || null;
+      const min = roomData.range?.min ?? 1;
+      const max = roomData.range?.max ?? 100;
+
+      $("roomRangeDisplay").textContent = `${min} – ${max}`;
+      $("oppNameLabel").textContent = opp ? `${opp.name} (${opp.online ? "Online" : "Offline"})` : "Waiting for Player 2...";
+      $("myAttemptsCount").textContent = me.attempts || 0;
+
+      $("secretStatusText").textContent = me.locked && me.secret !== null
+        ? `Locked (${me.secret}) — hidden from opponent.`
+        : `Choose a number between ${min} and ${max} and lock in.`;
+
+      const myNumberWasGuessed = roomData.guessedTargetRole === myRole;
+      const revealBtn = $("btnRevealMyNumber");
+      revealBtn.classList.toggle("btn-reveal-alert", Boolean(myNumberWasGuessed));
+      if (myNumberWasGuessed) {
+        revealBtn.textContent = "🚨 Your Number Guessed! Click to Reveal to Winner";
+        $("revealHintText").textContent = "Opponent tor number guess koreche! Click korle winner-er kache reveal hobe.";
+      } else {
+        revealBtn.textContent = "👁️ Your Number Reveal";
+        $("revealHintText").textContent = "Click to reveal your number to opponent.";
+      }
+
+      const revLines = [];
+      if (roomData.players?.p1?.revealedToOpponent || roomData.players?.p1?.wonRevealClicked) {
+        revLines.push(`<strong>${escapeHtml(roomData.players.p1.name || "P1")}</strong>: <strong>${roomData.players.p1.secret}</strong>`);
+      }
+      if (roomData.players?.p2?.revealedToOpponent || roomData.players?.p2?.wonRevealClicked) {
+        revLines.push(`<strong>${escapeHtml(roomData.players.p2.name || "P2")}</strong>: <strong>${roomData.players.p2.secret}</strong>`);
+      }
+      $("revealedBox").innerHTML = revLines.length ? revLines.join("<br/>") : "No numbers revealed yet.";
+
+      const logs = roomData.guessLogs ? Object.values(roomData.guessLogs).slice(-6).reverse() : [];
+      $("guessHistoryList").innerHTML = logs.length
+        ? logs.map((l) => `<div>• <strong>${escapeHtml(l.guesserName)}</strong> guessed <strong>${l.guess}</strong> → <strong>${l.direction}</strong></div>`).join("")
+        : "No guess history yet.";
+
+      const bothLocked = Boolean(me.locked && opp && opp.locked);
+      const isMyTurn = roomData.turn === myRole;
+      $("turnIndicator").textContent = bothLocked ? (isMyTurn ? "YOUR TURN" : `${opp.name}'s Turn`) : "Waiting for lock";
+
+      const banner = $("statusBanner");
+      banner.classList.remove("alert-wrong", "alert-win");
+
+      if (roomData.status === "won") {
+        banner.classList.add("alert-win");
+        const iWon = roomData.winnerRole === myRole;
+        banner.innerHTML = iWon
+          ? `🎉 <strong>You Won!</strong> You guessed <strong>${escapeHtml(opp?.name || "Opponent")}</strong>'s number!`
+          : `💥 <strong>${escapeHtml(roomData.winnerName || "Opponent")}</strong> guessed your number! Click the highlighted <strong>Your Number Reveal</strong> button.`;
+      } else if (roomData.lastFeedback && roomData.lastFeedback.targetRole === myRole) {
+        banner.classList.add("alert-wrong");
+        banner.innerHTML = `❌ <strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> (Wrong!) → Secret is <strong>${roomData.lastFeedback.direction}</strong>`;
+      } else if (roomData.lastFeedback) {
+        banner.innerHTML = `📌 <strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> → <strong>${roomData.lastFeedback.direction}</strong>`;
+      } else if (!bothLocked) {
+        banner.textContent = `Lock your secret number (${min}–${max}). Opponent: ${opp?.locked ? "Locked ✅" : "Waiting..."}`;
+      } else {
+        banner.textContent = isMyTurn ? "🎯 Your turn to guess!" : `⏳ Waiting for ${opp.name}...`;
+      }
+
+      setupBlitzTimer(bothLocked && roomData.status === "playing", isMyTurn);
+    }
+
+    function setupBlitzTimer(active, isMyTurn) {
+      if (blitzInterval) {
+        clearInterval(blitzInterval);
+        blitzInterval = null;
+      }
+      if (!settings.blitz || !active) {
+        $("timerDisplay").textContent = settings.blitz ? "15s" : "OFF";
+        return;
+      }
+      let sec = 15;
+      $("timerDisplay").textContent = `${sec}s`;
+      blitzInterval = setInterval(async () => {
+        sec -= 1;
+        $("timerDisplay").textContent = `${Math.max(0, sec)}s`;
+        if (sec <= 0) {
+          clearInterval(blitzInterval);
+          if (isMyTurn && currentRoomCode) {
+            await update(ref(db, `rooms/${currentRoomCode}`), { turn: myRole === "p1" ? "p2" : "p1" });
+          }
+        }
+      }, 1000);
+    }
+
+    $("btnLockSecret").addEventListener("click", async () => {
+      if (!currentRoomCode || !myRole || !roomData) return;
+      const min = roomData.range?.min ?? 1;
+      const max = roomData.range?.max ?? 100;
+      const num = parseInt($("secretNumberInput").value, 10);
+      if (!Number.isFinite(num) || num < min || num > max) {
+        return alert(`Enter a number between ${min} and ${max}!`);
+      }
+
+      await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), {
+        secret: num,
+        locked: true,
+        revealedToOpponent: false,
+        wonRevealClicked: false
+      });
+
+      const oppRole = myRole === "p1" ? "p2" : "p1";
+      if (roomData.players?.[oppRole]?.locked) {
+        await update(ref(db, `rooms/${currentRoomCode}`), {
+          status: "playing",
+          guessedTargetRole: null,
+          winnerRole: null,
+          winnerName: null
+        });
+      }
+      playTone(640, 0.12);
+    });
+
+    $("btnSubmitGuess").addEventListener("click", async () => {
+      if (!currentRoomCode || !myRole || !roomData) return;
+      if (roomData.status === "won") return alert("Round already won!");
+      if (roomData.turn !== myRole) return alert("Not your turn!");
+
+      const oppRole = myRole === "p1" ? "p2" : "p1";
+      const opp = roomData.players?.[oppRole];
+      const me = roomData.players?.[myRole];
+      if (!me?.locked || !opp?.locked || opp.secret === null) {
+        return alert("Both players must lock secret numbers first!");
+      }
+
+      const min = roomData.range?.min ?? 1;
+      const max = roomData.range?.max ?? 100;
+      const guess = parseInt($("guessInput").value, 10);
+      if (!Number.isFinite(guess) || guess < min || guess > max) {
+        return alert(`Guess must be between ${min} and ${max}!`);
+      }
+
+      const newAttempts = (me.attempts || 0) + 1;
+      await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), { attempts: newAttempts });
+
+      if (guess === opp.secret) {
+        playTone(880, 0.25, "triangle");
+        await update(ref(db, `rooms/${currentRoomCode}`), {
+          status: "won",
+          winnerRole: myRole,
+          winnerName: playerName,
+          guessedTargetRole: oppRole,
+          lastFeedback: {
+            guesserName: playerName,
+            targetRole: oppRole,
+            guess,
+            direction: "EXACT MATCH!"
+          }
+        });
+        await recordWinStat(currentUser.uid, playerName, opp.secret, newAttempts);
+      } else {
+        const direction = opp.secret > guess ? "UP" : "DOWN";
+        playTone(direction === "UP" ? 560 : 400, 0.14);
+        const feedback = {
+          guesserName: playerName,
+          targetRole: oppRole,
+          guess,
+          direction,
+          ts: Date.now()
+        };
+        await update(ref(db, `rooms/${currentRoomCode}`), {
+          turn: oppRole,
+          lastFeedback: feedback
+        });
+        await push(ref(db, `rooms/${currentRoomCode}/guessLogs`), feedback);
+      }
+      $("guessInput").value = "";
+    });
+
+    $("btnHintUp").addEventListener("click", () => sendHint("UP"));
+    $("btnHintDown").addEventListener("click", () => sendHint("DOWN"));
+
+    async function sendHint(dir) {
+      if (!currentRoomCode || !myRole) return;
+      playTone(dir === "UP" ? 620 : 420, 0.09);
+      await push(ref(db, `rooms/${currentRoomCode}/chat`), {
+        senderUid: currentUser.uid,
+        senderName: playerName,
+        text: `Hint: ${dir === "UP" ? "⬆️ UP" : "⬇️ DOWN"}`,
+        ts: Date.now()
+      });
+    }
+
+    $("btnRevealMyNumber").addEventListener("click", async () => {
+      if (!currentRoomCode || !myRole || !roomData) return;
+      const mySecret = roomData.players?.[myRole]?.secret;
+      if (mySecret === null || mySecret === undefined) {
+        return alert("Lock a secret number first!");
+      }
+
+      const wasGuessed = roomData.guessedTargetRole === myRole;
+      await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), {
+        revealedToOpponent: true,
+        wonRevealClicked: wasGuessed ? true : Boolean(roomData.players?.[myRole]?.wonRevealClicked)
+      });
+
+      await push(ref(db, `rooms/${currentRoomCode}/chat`), {
+        senderUid: currentUser.uid,
+        senderName: playerName,
+        text: wasGuessed
+          ? `🔓 Revealed secret number: ${mySecret} (Win confirmed!)`
+          : `🔓 Revealed my secret number: ${mySecret}`,
+        ts: Date.now()
+      });
+      playTone(740, 0.16);
+    });
+
+    async function recordWinStat(uid, name, secretNumber, attempts) {
+      const statRef = ref(db, `winStats/${uid}`);
+      const snap = await get(statRef);
+      const prev = snap.val() || { uid, name, wins: 0 };
+      await set(statRef, {
+        uid,
+        name,
+        wins: (prev.wins || 0) + 1,
+        lastWinAt: new Date().toLocaleString()
+      });
+
+      await push(ref(db, "recentMatches"), {
+        winnerName: name,
+        secretNumber,
+        attempts,
+        roomCode: currentRoomCode,
+        ts: Date.now()
+      });
+    }
+
+    function subscribeWinStats() {
+      if (statsUnsub) statsUnsub();
+      statsUnsub = onValue(ref(db, "winStats"), (snap) => {
+        const list = Object.values(snap.val() || {}).sort((a, b) => (b.wins || 0) - (a.wins || 0));
+        $("winStatsBody").innerHTML = list.length
+          ? list.map((u) => `<tr><td><strong>${escapeHtml(u.name)}</strong></td><td>${u.wins}</td><td class="muted">${escapeHtml(u.lastWinAt || "-")}</td></tr>`).join("")
+          : `<tr><td colspan="3" class="muted">No wins yet.</td></tr>`;
+      });
+
+      onValue(ref(db, "recentMatches"), (snap) => {
+        const matches = Object.values(snap.val() || {}).slice(-8).reverse();
+        $("recentMatchesList").innerHTML = matches.length
+          ? matches.map((m) => `<div>🏆 <strong>${escapeHtml(m.winnerName)}</strong> won in <strong>${m.attempts}</strong> tries (Number: <strong>${m.secretNumber}</strong>)</div>`).join("")
+          : "No matches yet.";
+      });
+    }
+
+    let typingTimer = null;
+    $("chatInput").addEventListener("input", async () => {
+      if (!currentRoomCode || !myRole) return;
+      await set(ref(db, `rooms/${currentRoomCode}/typing/${myRole}`), true);
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        set(ref(db, `rooms/${currentRoomCode}/typing/${myRole}`), false);
+      }, 1200);
+    });
+
+    async function sendChatMessage() {
+      const text = $("chatInput").value.trim();
+      if (!text || !currentRoomCode || !currentUser) return;
+      await push(ref(db, `rooms/${currentRoomCode}/chat`), {
+        senderUid: currentUser.uid,
+        senderName: playerName,
+        text,
+        ts: Date.now()
+      });
+      await set(ref(db, `rooms/${currentRoomCode}/typing/${myRole}`), false);
+      $("chatInput").value = "";
+      playTone(580, 0.07);
+    }
+
+    $("btnSendChat").addEventListener("click", sendChatMessage);
+    $("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendChatMessage();
+    });
+
+    function renderChat(messagesObj) {
+      const box = $("chatMessages");
+      const items = Object.values(messagesObj);
+      box.innerHTML = items.map((m) => {
+        const isMe = currentUser && m.senderUid === currentUser.uid;
+        const timeStr = new Date(m.ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        return `<div class="msg ${isMe ? "me" : "them"}">
+          <div>${escapeHtml(m.text)}</div>
+          <span class="msg-meta">${escapeHtml(m.senderName || "Player")} • ${timeStr}</span>
+        </div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.querySelectorAll(".taunt-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const emoji = btn.dataset.emoji;
+        spawnFloatingEmoji(emoji);
+        if (currentRoomCode && currentUser) {
+          await push(ref(db, `rooms/${currentRoomCode}/taunts`), {
+            senderUid: currentUser.uid,
+            emoji,
+            ts: Date.now()
+          });
+        }
+      });
+    });
+
+    function spawnFloatingEmoji(emoji) {
+      const el = document.createElement("div");
+      el.className = "floating-emoji";
+      el.textContent = emoji;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1500);
+    }
+
+    function initMapOnce() {
+      if (mapInstance || typeof L === "undefined") return;
+      mapInstance = L.map("map").setView([23.406, 88.628], 11);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap"
+      }).addTo(mapInstance);
+      setTimeout(() => mapInstance.invalidateSize(), 200);
+    }
+
+    $("btnShareLocation").addEventListener("click", () => {
+      if (!navigator.geolocation) return alert("Geolocation not supported!");
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          $("locationInfo").textContent = `Lat: ${latitude.toFixed(5)}, Lng: ${longitude.toFixed(5)}`;
+          if (currentRoomCode && myRole) {
+            await set(ref(db, `rooms/${currentRoomCode}/locations/${myRole}`), {
+              name: playerName,
+              lat: latitude,
+              lng: longitude,
+              ts: Date.now()
+            });
+          }
+        },
+        (err) => alert("Location error: " + err.message),
+        { enableHighAccuracy: true }
+      );
+    });
+
+    function renderMapMarkers(locs) {
+      if (!mapInstance) return;
+      Object.entries(locs).forEach(([role, loc]) => {
+        if (!Number.isFinite(loc.lat) || !Number.isFinite(loc.lng)) return;
+        if (!markersByRole[role]) {
+          markersByRole[role] = L.marker([loc.lat, loc.lng]).addTo(mapInstance);
+        } else {
+          markersByRole[role].setLatLng([loc.lat, loc.lng]);
+        }
+        markersByRole[role].bindPopup(`<strong>${escapeHtml(loc.name || role)}</strong>`).openPopup();
+        mapInstance.setView([loc.lat, loc.lng], 13);
+      });
+    }
+
+    async function checkGitHubOta() {
+      const base = (settings.otaUrl || DEFAULT_GITHUB_OTA_URL).replace(/\/+$/, "");
+      try {
+        const res = await fetch(`${base}/version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("No version.json");
+        const remote = await res.json();
+        if (remote.version && remote.version !== LOCAL_VERSION) {
+          $("otaStatus").textContent = `OTA: Updating to v${remote.version}...`;
+          setTimeout(() => {
+            window.location.href = `${base}/?v=${encodeURIComponent(remote.version)}`;
+          }, 900);
+        } else {
+          $("otaStatus").textContent = `OTA: Sagar4200/Guess- v${LOCAL_VERSION} (Live)`;
+        }
+      } catch (_) {
+        $("otaStatus").textContent = `OTA: Local v${LOCAL_VERSION}`;
+      }
+    }
+
+    $("btnCheckOta").addEventListener("click", checkGitHubOta);
+    $("btnManualOta").addEventListener("click", checkGitHubOta);
+    checkGitHubOta();
+
+    $("btnOpenHistory").addEventListener("click", () => $("historyModal").classList.add("open"));
+    $("btnCloseHistory").addEventListener("click", () => $("historyModal").classList.remove("open"));
+    $("btnOpenSettings").addEventListener("click", () => $("settingsModal").classList.add("open"));
+    $("btnCloseSettings").addEventListener("click", () => $("settingsModal").classList.remove("open"));
+
+    $("settingTheme").addEventListener("change", (e) => { document.body.dataset.theme = e.target.value; });
+    $("settingFont").addEventListener("change", (e) => { document.body.dataset.font = e.target.value; });
+    $("setting3D").addEventListener("change", (e) => { document.body.dataset.3d = e.target.checked ? "on" : "off"; });
+    $("settingSound").addEventListener("change", (e) => {
+      settings.sound = e.target.checked;
+      localStorage.setItem("gd_sound", String(settings.sound));
+    });
+    $("settingBlitz").addEventListener("change", (e) => {
+      settings.blitz = e.target.checked;
+      localStorage.setItem("gd_blitz", String(settings.blitz));
+    });
+    $("settingOtaUrl").value = settings.otaUrl;
+    $("settingOtaUrl").addEventListener("change", (e) => {
+      settings.otaUrl = e.target.value.trim() || DEFAULT_GITHUB_OTA_URL;
+      localStorage.setItem("gd_ota_url", settings.otaUrl);
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+  </script>
+</body>
+</html>
