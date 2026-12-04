@@ -47,14 +47,14 @@ jobs:
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Install Capacitor packages
-        run: npm install --no-audit --no-fund
+        run: npm install @capacitor/core@6 @capacitor/android@6 @capacitor/cli@6 --no-audit --no-fund
 
       - name: Add or Sync Android project
         run: |
           if [ ! -d "android" ]; then
-            npx cap add android
+            ./node_modules/.bin/cap add android
           else
-            npx cap sync android
+            ./node_modules/.bin/cap sync android
           fi
 
       - name: Build Debug APK
