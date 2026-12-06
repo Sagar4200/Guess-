@@ -112,25 +112,22 @@
       </div>
     </header>
 
-    <!-- 1. LOGIN -->
+    <!-- 1. LOGIN / REGISTER -->
     <section id="authSection" class="card">
-      <h2>Sign In</h2>
-      <p class="muted">Sign in with Google or continue with Email and Password.</p>
-      <div class="row" style="margin-top: 12px;">
-        <button class="btn btn-green" id="btnGoogleLogin">Continue with Google</button>
-      </div>
-      <div class="muted hidden" id="googleNote" style="margin-top: 8px;">
-        Google blocks sign-in inside app WebViews. In this Android app please use Email and Password (Google login works in a normal browser).
-      </div>
-      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
-        <div class="muted" style="margin-bottom: 8px;">Email and Password</div>
+      <h2>Sign In / Create Account</h2>
+      <p class="muted">Login with Email and Password, or create a new account with your own name.</p>
+      <div style="margin-top: 12px;">
         <div class="grid-2">
           <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" />
           <input type="password" id="authPassInput" placeholder="Password (6+ characters)" autocomplete="current-password" />
         </div>
+        <div style="margin-top: 10px;">
+          <label class="muted">Your Name (required only for Create New Account)</label>
+          <input type="text" id="authNameInput" placeholder="Enter your name" maxlength="24" autocomplete="name" />
+        </div>
         <div class="row" style="margin-top: 10px;">
-          <button class="btn" id="btnEmailLogin">Login with Email</button>
-          <button class="btn btn-ghost" id="btnEmailRegister">Create New Account</button>
+          <button class="btn" id="btnEmailLogin">Login</button>
+          <button class="btn btn-green" id="btnEmailRegister">Create New Account</button>
         </div>
       </div>
       <div id="authStatusMsg" class="alert-box" style="margin-top: 12px;">Ready to sign in.</div>
@@ -352,8 +349,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getDatabase, ref, set, get, push, update, remove, onValue, onChildAdded, onDisconnect,
@@ -374,14 +370,12 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
-    const googleProvider = new GoogleAuthProvider();
 
     /* ---------- constants & helpers ---------- */
     const APP_VERSION = "1.5.0";
     const BUILD_ID = "__BUILD_ID__"; // replaced by GitHub Actions on deploy
     const IS_DEV_BUILD = BUILD_ID.startsWith("__");
     const DEFAULT_OTA_URL = "https://sagar4200.github.io/Guess-/";
-    const isNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -450,6 +444,7 @@
     let typingTimer = null;
     let typingOn = false;
     let busyGuess = false;
+    let pendingRegName = "";
 
     /* ---------- apply saved settings ---------- */
     document.body.dataset.theme = settings.theme;
@@ -461,7 +456,6 @@
     $("settingSound").checked = settings.sound;
     $("settingBlitz").checked = settings.blitz;
     $("settingOtaUrl").value = settings.otaUrl;
-    if (isNative) $("googleNote").classList.remove("hidden");
 
     /* ---------- connection pill ---------- */
     onValue(ref(db, ".info/connected"), (snap) => {
@@ -481,8 +475,7 @@
         "auth/weak-password": "Password must be at least 6 characters.",
         "auth/network-request-failed": "Network error. Check your internet.",
         "auth/too-many-requests": "Too many attempts. Wait a bit and try again.",
-        "auth/unauthorized-domain": "Domain not authorized. Add it in Firebase Console > Authentication > Settings > Authorized domains.",
-        "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Console."
+        "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase Console."
       };
       return map[err.code] || `${err.code || "error"}: ${err.message}`;
     }
@@ -493,10 +486,6 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46"><rect width="46" height="46" fill="#38bdf8"/><text x="50%" y="55%" font-size="24" font-family="Arial" font-weight="700" fill="#06131f" text-anchor="middle" dominant-baseline="middle">${letter}</text></svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
-
-    getRedirectResult(auth).catch((err) => {
-      $("authStatusMsg").textContent = authMsg(err);
-    });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
@@ -515,7 +504,8 @@
 
       $("btnLogout").classList.remove("hidden");
       $("authSection").classList.add("hidden");
-      const fallbackName = (user.displayName || (user.email ? user.email.split("@")[0] : "") || "Player").trim();
+      const fallbackName = (pendingRegName || user.displayName || (user.email ? user.email.split("@")[0] : "") || "Player").trim();
+      pendingRegName = "";
       playerName = fallbackName;
       playerBio = "";
 
@@ -551,31 +541,6 @@
       $("profileBioInput").value = playerBio;
     }
 
-    $("btnGoogleLogin").addEventListener("click", async () => {
-      if (isNative) {
-        $("authStatusMsg").textContent = "Google blocks sign-in inside the Android app. Use Email and Password here, or open the game in a browser for Google login.";
-        return;
-      }
-      const btn = $("btnGoogleLogin");
-      btn.disabled = true;
-      $("authStatusMsg").textContent = "Opening Google sign-in...";
-      playTone(600, 0.1);
-      try {
-        await signInWithPopup(auth, googleProvider);
-      } catch (err) {
-        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-          $("authStatusMsg").textContent = "Redirecting to Google sign-in...";
-          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { $("authStatusMsg").textContent = authMsg(e2); }
-        } else if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") {
-          $("authStatusMsg").textContent = "Sign-in cancelled.";
-        } else {
-          $("authStatusMsg").textContent = authMsg(err);
-        }
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
     $("btnEmailLogin").addEventListener("click", async () => {
       const email = $("authEmailInput").value.trim();
       const pass = $("authPassInput").value;
@@ -587,9 +552,18 @@
     $("btnEmailRegister").addEventListener("click", async () => {
       const email = $("authEmailInput").value.trim();
       const pass = $("authPassInput").value;
+      const name = $("authNameInput").value.trim();
+      if (name.length < 2) { $("authStatusMsg").textContent = "Enter your name (at least 2 characters) to create an account."; return; }
       if (!email || pass.length < 6) { $("authStatusMsg").textContent = "Enter a valid email and a 6+ character password."; return; }
       $("authStatusMsg").textContent = "Creating account...";
-      try { await createUserWithEmailAndPassword(auth, email, pass); } catch (err) { $("authStatusMsg").textContent = authMsg(err); }
+      pendingRegName = name;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        try { await updateProfile(cred.user, { displayName: name }); } catch (_) {}
+      } catch (err) {
+        pendingRegName = "";
+        $("authStatusMsg").textContent = authMsg(err);
+      }
     });
 
     $("authPassInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btnEmailLogin").click(); });
