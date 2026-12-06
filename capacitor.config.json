@@ -3,10 +3,8 @@
   "appName": "Guess Duel 3D",
   "webDir": "www",
   "server": {
+    "url": "https://sagar4200.github.io/Guess-/",
     "androidScheme": "https",
-    "cleartext": true
-  },
-  "android": {
-    "allowMixedContent": true
+    "allowNavigation": ["sagar4200.github.io", "*.firebaseapp.com", "accounts.google.com"]
   }
 }
