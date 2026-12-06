@@ -2,7 +2,7 @@ name: Build APK & Deploy Live OTA
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -11,15 +11,41 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "guess-duel-pipeline"
+  group: guess-duel-pipeline
   cancel-in-progress: true
 
 jobs:
+  deploy-ota-pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stamp build id and version.json
+        run: |
+          BUILD_ID="${GITHUB_RUN_NUMBER}"
+          VERSION=$(node -p "require('./package.json').version")
+          sed -i "s/__BUILD_ID__/${BUILD_ID}/g" www/index.html
+          printf '{\n  "version": "%s",\n  "build": "%s",\n  "date": "%s"\n}\n' "$VERSION" "$BUILD_ID" "$(date -u +%F)" > www/version.json
+          cat www/version.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload www artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: www
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
   build-android-apk:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_HOME: /home/runner/android-sdk
-      ANDROID_SDK_ROOT: /home/runner/android-sdk
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,30 +58,27 @@ jobs:
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
+          distribution: temurin
           java-version: "17"
 
-      - name: Prepare Android SDK & Licenses
-        run: |
-          mkdir -p "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/licenses"
-          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
-          unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools
-          mv /tmp/cmdtools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          chmod +x "$SDKMANAGER"
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
 
-      - name: Install Capacitor packages
-        run: npm install @capacitor/core@6 @capacitor/android@6 @capacitor/cli@6 --no-audit --no-fund
+      - name: Install npm packages
+        run: npm install --no-audit --no-fund
 
-      - name: Add or Sync Android project
+      - name: Add Android project
+        run: npx cap add android
+
+      - name: Add location permissions to AndroidManifest
         run: |
-          if [ ! -d "android" ]; then
-            ./node_modules/.bin/cap add android
-          else
-            ./node_modules/.bin/cap sync android
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q "ACCESS_FINE_LOCATION" "$MANIFEST"; then
+            sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />#' "$MANIFEST"
           fi
+          grep -n "uses-permission" "$MANIFEST"
 
       - name: Build Debug APK
         working-directory: android
@@ -68,25 +91,3 @@ jobs:
         with:
           name: Guess-Duel-3D-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
-  deploy-ota-pages:
-    needs: build-android-apk
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload www artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: "www"
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
