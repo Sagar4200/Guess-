@@ -12,332 +12,131 @@
 
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #131b33;
-      --surface-2: #1b2647;
-      --text: #f4f7ff;
-      --muted: #9aa7cc;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --warn: #f59e0b;
+      --bg: #0b1020; --surface: #131b33; --surface-2: #1b2647; --text: #f4f7ff; --muted: #9aa7cc;
+      --accent: #38bdf8; --accent-2: #22c55e; --danger: #ef4444; --warn: #f59e0b;
       --border: rgba(255, 255, 255, 0.12);
-      --font-main: 'Inter', system-ui, sans-serif;
-      --font-scale: 1;
-      --depth-y: 5px;
-      --radius: 16px;
+      --font-main: 'Inter', system-ui, sans-serif; --font-scale: 1; --depth-y: 5px; --radius: 16px;
     }
-
-    body[data-theme="whatsapp-dark"] {
-      --bg: #0b141a;
-      --surface: #111b21;
-      --surface-2: #202c33;
-      --text: #e9edef;
-      --muted: #8696a0;
-      --accent: #00a884;
-      --accent-2: #25d366;
-    }
-
-    body[data-theme="sunset"] {
-      --bg: #1a0f1c;
-      --surface: #29162d;
-      --surface-2: #3b2040;
-      --text: #fff5f7;
-      --muted: #d4a5b5;
-      --accent: #fb7185;
-      --accent-2: #fbbf24;
-    }
-
-    body[data-theme="light"] {
-      --bg: #eef2f7;
-      --surface: #ffffff;
-      --surface-2: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-2: #16a34a;
-      --border: rgba(15, 23, 42, 0.12);
-    }
-
+    body[data-theme="whatsapp-dark"] { --bg: #0b141a; --surface: #111b21; --surface-2: #202c33; --text: #e9edef; --muted: #8696a0; --accent: #00a884; --accent-2: #25d366; }
+    body[data-theme="sunset"] { --bg: #1a0f1c; --surface: #29162d; --surface-2: #3b2040; --text: #fff5f7; --muted: #d4a5b5; --accent: #fb7185; --accent-2: #fbbf24; }
+    body[data-theme="light"] { --bg: #eef2f7; --surface: #ffffff; --surface-2: #e2e8f0; --text: #0f172a; --muted: #475569; --accent: #2563eb; --accent-2: #16a34a; --border: rgba(15, 23, 42, 0.12); }
     body[data-font="poppins"] { --font-main: 'Poppins', sans-serif; }
     body[data-font="mono"] { --font-main: 'JetBrains Mono', monospace; }
     body[data-font="pixel"] { --font-main: 'Press Start 2P', monospace; --font-scale: 0.82; }
-    body[data-3d="off"] { --depth-y: 0px; }
+    body[data-depth="off"] { --depth-y: 0px; }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
-      margin: 0;
-      font-family: var(--font-main);
-      font-size: calc(15px * var(--font-scale));
+      margin: 0; font-family: var(--font-main); font-size: calc(15px * var(--font-scale));
       background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%), var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-      overflow-x: hidden;
+      color: var(--text); min-height: 100dvh; overflow-x: hidden;
     }
-
-    .app {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .app { max-width: 980px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
       box-shadow: 0 var(--depth-y) 0 rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.22);
     }
-
+    h1, h2, h3, h4 { margin-top: 0; }
+    label { display: block; margin-bottom: 4px; }
     .btn {
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 15px;
-      cursor: pointer;
-      color: #fff;
-      background: var(--accent);
-      box-shadow: 0 var(--depth-y) 0 rgba(0, 0, 0, 0.38);
-      transform: translateY(0);
+      font-family: inherit; font-weight: 700; font-size: 0.92rem; border: none; border-radius: 12px;
+      padding: 11px 15px; cursor: pointer; color: #fff; background: var(--accent);
+      box-shadow: 0 var(--depth-y) 0 rgba(0, 0, 0, 0.38); transform: translateY(0);
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(var(--depth-y));
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38);
-    }
-
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: translateY(var(--depth-y)); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-green { background: var(--accent-2); color: #06210f; }
     .btn-warn { background: var(--warn); color: #1f1400; }
     .btn-danger { background: var(--danger); }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-reveal-alert {
-      background: linear-gradient(135deg, #f59e0b, #ef4444) !important;
-      color: #ffffff !important;
-      animation: pulseGlow 1.1s infinite alternate;
-      border: 2px solid #fde047;
+      background: linear-gradient(135deg, #f59e0b, #ef4444) !important; color: #fff !important;
+      animation: pulseGlow 1.1s infinite alternate; border: 2px solid #fde047;
     }
-
     @keyframes pulseGlow {
       from { box-shadow: 0 var(--depth-y) 0 #7f1d1d, 0 0 12px rgba(245, 158, 11, 0.65); }
       to { box-shadow: 0 var(--depth-y) 0 #7f1d1d, 0 0 24px rgba(239, 68, 68, 0.95); }
     }
-
     input, select {
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      outline: none;
-      width: 100%;
+      font-family: inherit; font-size: 0.95rem; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; outline: none; width: 100%;
     }
-
+    input[type="checkbox"] { width: auto; margin-right: 6px; vertical-align: middle; }
     input:focus, select:focus { border-color: var(--accent); }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
+    input:disabled { opacity: 0.6; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
     .dot.offline { background: #ef4444; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 780px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    .alert-box {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-weight: 600;
-    }
-
+    .row > input { flex: 1; min-width: 90px; }
+    .alert-box { padding: 12px 14px; border-radius: 12px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); font-weight: 600; }
     .alert-wrong { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); }
     .alert-win { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.5); }
-
-    .chat-box {
-      display: flex;
-      flex-direction: column;
-      height: 320px;
-      background: var(--surface-2);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .msg {
-      max-width: 80%;
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .msg.me {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #06131f;
-      font-weight: 600;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.them {
-      align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-
+    .chat-box { display: flex; flex-direction: column; height: 320px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 80%; padding: 8px 12px; border-radius: 14px; font-size: 0.88rem; line-height: 1.35; word-break: break-word; }
+    .msg.me { align-self: flex-end; background: var(--accent); color: #06131f; font-weight: 600; border-bottom-right-radius: 4px; }
+    .msg.them { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
     .msg-meta { font-size: 0.68rem; opacity: 0.75; margin-top: 3px; display: block; }
-
-    .chat-input-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
+    .chat-input-bar { display: flex; gap: 6px; padding: 8px; background: var(--surface); border-top: 1px solid var(--border); }
     #map { width: 100%; height: 250px; border-radius: 12px; border: 1px solid var(--border); z-index: 1; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 999;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999; }
     .modal-backdrop.open { display: flex; }
     .modal { width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; }
-
-    .floating-emoji {
-      position: fixed;
-      bottom: 85px;
-      right: 24px;
-      font-size: 2.4rem;
-      pointer-events: none;
-      z-index: 1000;
-      animation: floatUp 1.5s ease-out forwards;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-130px) scale(1.35); }
-    }
-
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      background: var(--surface-2);
-    }
-
+    .floating-emoji { position: fixed; bottom: 85px; right: 24px; font-size: 2.4rem; pointer-events: none; z-index: 1000; animation: floatUp 1.5s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-130px) scale(1.35); } }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: var(--surface-2); }
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.84rem; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
   </style>
 </head>
-<body data-theme="dark" data-font="inter" data-3d="on">
+<body data-theme="dark" data-font="inter" data-depth="on">
   <div class="app">
     <header class="topbar card">
       <div>
         <h1 style="margin:0;font-size:1.15rem;font-weight:800;">Guess Duel 3D</h1>
-        <div class="muted" id="otaStatus">OTA: Sagar4200/Guess- • v1.4.1</div>
+        <div class="muted" id="otaStatus">Version loading...</div>
       </div>
       <div class="row">
-        <span class="pill" id="connPill"><span class="dot" id="connDot"></span><span id="connText">Connecting</span></span>
+        <span class="pill"><span class="dot offline" id="connDot"></span><span id="connText">Connecting</span></span>
         <button class="btn btn-ghost" id="btnOpenHistory">Win History</button>
         <button class="btn btn-ghost" id="btnOpenSettings">Settings</button>
         <button class="btn btn-danger hidden" id="btnLogout">Logout</button>
       </div>
     </header>
 
-    <!-- 1. LOGIN SECTION -->
+    <!-- 1. LOGIN -->
     <section id="authSection" class="card">
       <h2>Sign In</h2>
       <p class="muted">Sign in with Google or continue with Email and Password.</p>
-
       <div class="row" style="margin-top: 12px;">
         <button class="btn btn-green" id="btnGoogleLogin">Continue with Google</button>
       </div>
-
+      <div class="muted hidden" id="googleNote" style="margin-top: 8px;">
+        Google blocks sign-in inside app WebViews. In this Android app please use Email and Password (Google login works in a normal browser).
+      </div>
       <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
         <div class="muted" style="margin-bottom: 8px;">Email and Password</div>
         <div class="grid-2">
-          <input type="email" id="authEmailInput" placeholder="Email address" />
-          <input type="password" id="authPassInput" placeholder="Password (6+ characters)" />
+          <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" />
+          <input type="password" id="authPassInput" placeholder="Password (6+ characters)" autocomplete="current-password" />
         </div>
         <div class="row" style="margin-top: 10px;">
           <button class="btn" id="btnEmailLogin">Login with Email</button>
           <button class="btn btn-ghost" id="btnEmailRegister">Create New Account</button>
         </div>
       </div>
-
       <div id="authStatusMsg" class="alert-box" style="margin-top: 12px;">Ready to sign in.</div>
     </section>
 
-    <!-- 2. PROFILE SECTION -->
+    <!-- 2. PROFILE -->
     <section id="profileSection" class="card hidden">
       <div class="row" style="justify-content: space-between;">
         <div class="row">
@@ -349,9 +148,8 @@
         </div>
         <button class="btn btn-ghost" id="btnToggleEditProfile">Edit Profile</button>
       </div>
-
       <div id="profileFormBox" class="hidden" style="margin-top: 14px; background: var(--surface-2); padding: 14px; border-radius: 12px;">
-        <h3 style="margin-top:0;">Edit Profile</h3>
+        <h3>Edit Profile</h3>
         <div class="grid-2">
           <div>
             <label class="muted">Player Name</label>
@@ -386,7 +184,6 @@
           </div>
           <button class="btn btn-green" id="btnCreateRoom" style="width: 100%; margin-top: 10px;">Create Room</button>
         </div>
-
         <div class="card" style="background: var(--surface-2);">
           <h3>Join Room</h3>
           <p class="muted">Enter a 6-character room code to join a match.</p>
@@ -414,9 +211,8 @@
           </div>
         </div>
 
-        <div id="statusBanner" class="alert-box" style="margin-top: 12px;">
-          Lock your secret number to begin.
-        </div>
+        <div id="statusBanner" class="alert-box" style="margin-top: 12px;">Lock your secret number to begin.</div>
+        <button class="btn btn-green hidden" id="btnRematch" style="margin-top: 10px;">Play Again</button>
 
         <div class="grid-2" style="margin-top: 14px;">
           <div class="card" style="background: var(--surface-2);">
@@ -426,14 +222,9 @@
               <button class="btn btn-green" id="btnLockSecret">Lock In</button>
             </div>
             <div class="muted" id="secretStatusText" style="margin-top: 6px;">Not locked yet.</div>
-
             <div style="margin-top: 12px;">
-              <button class="btn btn-warn" id="btnRevealMyNumber" style="width: 100%;">
-                Your Number Reveal
-              </button>
-              <div class="muted" id="revealHintText" style="margin-top: 6px;">
-                Reveal your secret number to the room.
-              </div>
+              <button class="btn btn-warn" id="btnRevealMyNumber" style="width: 100%;">Your Number Reveal</button>
+              <div class="muted" id="revealHintText" style="margin-top: 6px;">Reveal your secret number to the room.</div>
             </div>
           </div>
 
@@ -447,8 +238,8 @@
               <button class="btn" id="btnSubmitGuess">Guess</button>
             </div>
             <div class="row" style="margin-top: 10px;">
-              <button type="button" class="btn btn-ghost" id="btnHintUp" style="flex: 1;">UP</button>
-              <button type="button" class="btn btn-ghost" id="btnHintDown" style="flex: 1;">DOWN</button>
+              <button type="button" class="btn btn-ghost" id="btnHintUp" style="flex: 1;">Hint: UP</button>
+              <button type="button" class="btn btn-ghost" id="btnHintDown" style="flex: 1;">Hint: DOWN</button>
             </div>
             <div class="muted" id="lastFeedbackText" style="margin-top: 8px;">No guesses yet.</div>
           </div>
@@ -479,7 +270,7 @@
           <div class="chat-box">
             <div class="chat-messages" id="chatMessages"></div>
             <div class="chat-input-bar">
-              <input type="text" id="chatInput" placeholder="Type a message..." />
+              <input type="text" id="chatInput" placeholder="Type a message..." maxlength="300" />
               <button class="btn btn-green" id="btnSendChat">Send</button>
             </div>
           </div>
@@ -490,7 +281,7 @@
           <div id="map"></div>
           <div class="row" style="margin-top: 10px;">
             <button class="btn btn-ghost" id="btnShareLocation" style="flex: 1;">Share Location</button>
-            <button class="btn btn-ghost" id="btnCheckOta" style="flex: 1;">Check OTA</button>
+            <button class="btn btn-ghost" id="btnCheckOta" style="flex: 1;">Check Update</button>
           </div>
           <div class="muted" id="locationInfo" style="margin-top: 6px;">Location not shared yet.</div>
         </div>
@@ -506,12 +297,8 @@
         <button class="btn btn-ghost" id="btnCloseHistory">Close</button>
       </div>
       <table>
-        <thead>
-          <tr><th>Player</th><th>Total Wins</th><th>Last Win</th></tr>
-        </thead>
-        <tbody id="winStatsBody">
-          <tr><td colspan="3" class="muted">No wins yet.</td></tr>
-        </tbody>
+        <thead><tr><th>Player</th><th>Total Wins</th><th>Last Win</th></tr></thead>
+        <tbody id="winStatsBody"><tr><td colspan="3" class="muted">No wins yet.</td></tr></tbody>
       </table>
       <h4 style="margin-top: 14px;">Recent Matches</h4>
       <div id="recentMatchesList" class="muted">No matches yet.</div>
@@ -545,15 +332,15 @@
           </select>
         </div>
         <div class="row">
-          <label style="flex: 1;"><input type="checkbox" id="setting3D" checked /> 3D Buttons</label>
-          <label style="flex: 1;"><input type="checkbox" id="settingSound" checked /> Sound SFX</label>
+          <label style="flex: 1;"><input type="checkbox" id="setting3D" /> 3D Buttons</label>
+          <label style="flex: 1;"><input type="checkbox" id="settingSound" /> Sound SFX</label>
         </div>
         <div class="row">
           <label style="flex: 1;"><input type="checkbox" id="settingBlitz" /> 15s Blitz Timer</label>
-          <button class="btn btn-ghost" id="btnManualOta">Check OTA</button>
+          <button class="btn btn-ghost" id="btnManualOta">Check Update</button>
         </div>
         <div>
-          <label class="muted">OTA Base URL</label>
+          <label class="muted">Update URL (GitHub Pages)</label>
           <input type="text" id="settingOtaUrl" placeholder="https://sagar4200.github.io/Guess-/" />
         </div>
       </div>
@@ -565,26 +352,12 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+      signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getDatabase,
-      ref,
-      set,
-      get,
-      push,
-      update,
-      onValue,
-      onDisconnect,
-      serverTimestamp
+      getDatabase, ref, set, get, push, update, remove, onValue, onChildAdded, onDisconnect,
+      runTransaction, serverTimestamp, query, limitToLast
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -603,18 +376,37 @@
     const db = getDatabase(app);
     const googleProvider = new GoogleAuthProvider();
 
-    const LOCAL_VERSION = "1.4.1";
-    const DEFAULT_GITHUB_OTA_URL = "https://sagar4200.github.io/Guess-/";
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const settings = {
-      sound: localStorage.getItem("gd_sound") !== "false",
-      blitz: localStorage.getItem("gd_blitz") === "true",
-      otaUrl: localStorage.getItem("gd_ota_url") || DEFAULT_GITHUB_OTA_URL
+    /* ---------- constants & helpers ---------- */
+    const APP_VERSION = "1.5.0";
+    const BUILD_ID = "__BUILD_ID__"; // replaced by GitHub Actions on deploy
+    const IS_DEV_BUILD = BUILD_ID.startsWith("__");
+    const DEFAULT_OTA_URL = "https://sagar4200.github.io/Guess-/";
+    const isNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const other = (r) => (r === "p1" ? "p2" : "p1");
+
+    const store = {
+      get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (_) { return d; } },
+      set(k, v) { try { localStorage.setItem(k, String(v)); } catch (_) {} },
+      del(k) { try { localStorage.removeItem(k); } catch (_) {} }
     };
 
+    const settings = {
+      sound: store.get("gd_sound", "true") !== "false",
+      blitz: store.get("gd_blitz", "false") === "true",
+      depth: store.get("gd_depth", "on"),
+      theme: store.get("gd_theme", "dark"),
+      font: store.get("gd_font", "inter"),
+      otaUrl: store.get("gd_ota_url", DEFAULT_OTA_URL)
+    };
+
+    let audioCtx = null;
     function playTone(freq = 520, duration = 0.12, type = "sine") {
       if (!settings.sound) return;
       try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -629,34 +421,90 @@
       } catch (_) {}
     }
 
+    // wraps an async handler so errors (e.g. permission denied) are shown instead of silently failing
+    const guarded = (fn) => async (...args) => {
+      try { await fn(...args); } catch (err) {
+        console.error(err);
+        alert("Error: " + (err && err.message ? err.message : err));
+      }
+    };
+
+    /* ---------- state ---------- */
     let currentUser = null;
-    let playerName = localStorage.getItem("gd_player_name") || "";
-    let playerBio = localStorage.getItem("gd_player_bio") || "";
+    let playerName = "";
+    let playerBio = "";
     let currentRoomCode = null;
     let myRole = null;
     let roomData = null;
-    let roomUnsub = null;
-    let chatUnsub = null;
-    let statsUnsub = null;
+    let roomOffs = [];
+    let statsOffs = [];
+    let presenceDisconnect = null;
+    let typingDisconnect = null;
+    let locDisconnect = null;
     let blitzInterval = null;
+    let timerKey = null;
     let mapInstance = null;
     let markersByRole = {};
+    let watchId = null;
+    let lastLocWrite = 0;
+    let typingTimer = null;
+    let typingOn = false;
+    let busyGuess = false;
 
-    const $ = (id) => document.getElementById(id);
+    /* ---------- apply saved settings ---------- */
+    document.body.dataset.theme = settings.theme;
+    document.body.dataset.font = settings.font;
+    document.body.dataset.depth = settings.depth;
+    $("settingTheme").value = settings.theme;
+    $("settingFont").value = settings.font;
+    $("setting3D").checked = settings.depth !== "off";
+    $("settingSound").checked = settings.sound;
+    $("settingBlitz").checked = settings.blitz;
+    $("settingOtaUrl").value = settings.otaUrl;
+    if (isNative) $("googleNote").classList.remove("hidden");
 
+    /* ---------- connection pill ---------- */
     onValue(ref(db, ".info/connected"), (snap) => {
       const ok = Boolean(snap.val());
       $("connDot").classList.toggle("offline", !ok);
       $("connText").textContent = ok ? "Live RTDB" : "Offline";
     });
 
+    /* ---------- auth ---------- */
+    function authMsg(err) {
+      const map = {
+        "auth/invalid-email": "Email address is not valid.",
+        "auth/user-not-found": "No account with this email. Use Create New Account.",
+        "auth/wrong-password": "Wrong password.",
+        "auth/invalid-credential": "Wrong email or password.",
+        "auth/email-already-in-use": "This email already has an account. Use Login.",
+        "auth/weak-password": "Password must be at least 6 characters.",
+        "auth/network-request-failed": "Network error. Check your internet.",
+        "auth/too-many-requests": "Too many attempts. Wait a bit and try again.",
+        "auth/unauthorized-domain": "Domain not authorized. Add it in Firebase Console > Authentication > Settings > Authorized domains.",
+        "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Console."
+      };
+      return map[err.code] || `${err.code || "error"}: ${err.message}`;
+    }
+
+    function avatarFor(user, name) {
+      if (user && user.photoURL) return user.photoURL;
+      const letter = esc((name || "P").trim().charAt(0).toUpperCase() || "P");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46"><rect width="46" height="46" fill="#38bdf8"/><text x="50%" y="55%" font-size="24" font-family="Arial" font-weight="700" fill="#06131f" text-anchor="middle" dominant-baseline="middle">${letter}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
     getRedirectResult(auth).catch((err) => {
-      if ($("authStatusMsg")) $("authStatusMsg").textContent = "Sign-in error: " + err.message;
+      $("authStatusMsg").textContent = authMsg(err);
     });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (!user) {
+        cleanupRoomState();
+        stopStatsListeners();
+        playerName = "";
+        playerBio = "";
         $("authSection").classList.remove("hidden");
         $("profileSection").classList.add("hidden");
         $("lobbySection").classList.add("hidden");
@@ -667,18 +515,16 @@
 
       $("btnLogout").classList.remove("hidden");
       $("authSection").classList.add("hidden");
+      const fallbackName = (user.displayName || (user.email ? user.email.split("@")[0] : "") || "Player").trim();
+      playerName = fallbackName;
+      playerBio = "";
 
       try {
         const snap = await get(ref(db, `users/${user.uid}`));
         const dbUser = snap.exists() ? snap.val() : null;
-
-        playerName = (dbUser?.name || playerName || user.displayName || user.email?.split("@")[0] || "Player").trim();
-        playerBio = (dbUser?.bio || playerBio || "").trim();
-
-        localStorage.setItem("gd_player_name", playerName);
-        localStorage.setItem("gd_player_bio", playerBio);
-
-        await set(ref(db, `users/${user.uid}`), {
+        playerName = ((dbUser && dbUser.name) || fallbackName).trim();
+        playerBio = ((dbUser && dbUser.bio) || "").trim();
+        await update(ref(db, `users/${user.uid}`), {
           uid: user.uid,
           name: playerName,
           bio: playerBio,
@@ -687,25 +533,29 @@
           updatedAt: serverTimestamp()
         });
       } catch (dbErr) {
-        playerName = (playerName || user.displayName || user.email?.split("@")[0] || "Player").trim();
         console.warn("Profile sync error:", dbErr.message);
       }
 
       renderProfileSection(user);
       $("profileSection").classList.remove("hidden");
-      $("lobbySection").classList.remove("hidden");
+      if (!currentRoomCode) $("lobbySection").classList.remove("hidden");
       subscribeWinStats();
+      if (!currentRoomCode) tryResumeRoom();
     });
 
     function renderProfileSection(user) {
       $("profileDisplayHeading").textContent = `${playerName}${playerBio ? " • " + playerBio : ""}`;
       $("profileEmailText").textContent = user.email || user.uid;
-      $("profileAvatar").src = user.photoURL || "https://via.placeholder.com/46?text=P";
+      $("profileAvatar").src = avatarFor(user, playerName);
       $("profileNameInput").value = playerName;
       $("profileBioInput").value = playerBio;
     }
 
     $("btnGoogleLogin").addEventListener("click", async () => {
+      if (isNative) {
+        $("authStatusMsg").textContent = "Google blocks sign-in inside the Android app. Use Email and Password here, or open the game in a browser for Google login.";
+        return;
+      }
       const btn = $("btnGoogleLogin");
       btn.disabled = true;
       $("authStatusMsg").textContent = "Opening Google sign-in...";
@@ -715,9 +565,11 @@
       } catch (err) {
         if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
           $("authStatusMsg").textContent = "Redirecting to Google sign-in...";
-          await signInWithRedirect(auth, googleProvider);
+          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { $("authStatusMsg").textContent = authMsg(e2); }
+        } else if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") {
+          $("authStatusMsg").textContent = "Sign-in cancelled.";
         } else {
-          $("authStatusMsg").textContent = `Google Sign-In Error (${err.code}): ${err.message}`;
+          $("authStatusMsg").textContent = authMsg(err);
         }
       } finally {
         btn.disabled = false;
@@ -727,86 +579,64 @@
     $("btnEmailLogin").addEventListener("click", async () => {
       const email = $("authEmailInput").value.trim();
       const pass = $("authPassInput").value;
-      if (!email || !pass) return ($("authStatusMsg").textContent = "Enter both email and password.");
+      if (!email || !pass) { $("authStatusMsg").textContent = "Enter both email and password."; return; }
       $("authStatusMsg").textContent = "Signing in...";
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (err) {
-        $("authStatusMsg").textContent = `Login Error (${err.code}): ${err.message}`;
-      }
+      try { await signInWithEmailAndPassword(auth, email, pass); } catch (err) { $("authStatusMsg").textContent = authMsg(err); }
     });
 
     $("btnEmailRegister").addEventListener("click", async () => {
       const email = $("authEmailInput").value.trim();
       const pass = $("authPassInput").value;
-      if (!email || pass.length < 6) return ($("authStatusMsg").textContent = "Enter a valid email and 6+ char password.");
+      if (!email || pass.length < 6) { $("authStatusMsg").textContent = "Enter a valid email and a 6+ character password."; return; }
       $("authStatusMsg").textContent = "Creating account...";
-      try {
-        await createUserWithEmailAndPassword(auth, email, pass);
-      } catch (err) {
-        $("authStatusMsg").textContent = `Register Error (${err.code}): ${err.message}`;
-      }
+      try { await createUserWithEmailAndPassword(auth, email, pass); } catch (err) { $("authStatusMsg").textContent = authMsg(err); }
     });
+
+    $("authPassInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btnEmailLogin").click(); });
 
     $("btnToggleEditProfile").addEventListener("click", () => {
       $("profileNameInput").value = playerName;
       $("profileBioInput").value = playerBio;
       $("profileFormBox").classList.toggle("hidden");
     });
+    $("btnCancelProfile").addEventListener("click", () => $("profileFormBox").classList.add("hidden"));
 
-    $("btnCancelProfile").addEventListener("click", () => {
-      $("profileFormBox").classList.add("hidden");
-    });
-
-    $("btnSaveProfile").addEventListener("click", async () => {
+    $("btnSaveProfile").addEventListener("click", guarded(async () => {
       if (!currentUser) return;
       const newName = $("profileNameInput").value.trim();
       const newBio = $("profileBioInput").value.trim();
-      if (!newName) return alert("Player name cannot be empty.");
-
+      if (!newName) { alert("Player name cannot be empty."); return; }
       playerName = newName;
       playerBio = newBio;
-      localStorage.setItem("gd_player_name", playerName);
-      localStorage.setItem("gd_player_bio", playerBio);
-
-      await update(ref(db, `users/${currentUser.uid}`), {
-        name: playerName,
-        bio: playerBio,
-        updatedAt: serverTimestamp()
-      });
-
+      await update(ref(db, `users/${currentUser.uid}`), { name: playerName, bio: playerBio, updatedAt: serverTimestamp() });
       if (currentRoomCode && myRole) {
         await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), { name: playerName });
+        $("myNameLabel").textContent = playerName;
       }
-
       renderProfileSection(currentUser);
       $("profileFormBox").classList.add("hidden");
       playTone(720, 0.12);
-    });
+    }));
 
-    $("btnLogout").addEventListener("click", async () => {
+    $("btnLogout").addEventListener("click", guarded(async () => {
       await leaveCurrentRoom();
+      store.del("gd_resume");
       await signOut(auth);
-    });
+    }));
 
-    $("preset50").addEventListener("click", () => {
-      $("minRangeInput").value = 1;
-      $("maxRangeInput").value = 50;
-    });
-
-    $("preset100").addEventListener("click", () => {
-      $("minRangeInput").value = 1;
-      $("maxRangeInput").value = 100;
-    });
+    /* ---------- lobby ---------- */
+    $("preset50").addEventListener("click", () => { $("minRangeInput").value = 1; $("maxRangeInput").value = 50; });
+    $("preset100").addEventListener("click", () => { $("minRangeInput").value = 1; $("maxRangeInput").value = 100; });
 
     function parseRange() {
       const rMin = parseInt($("minRangeInput").value, 10);
       const rMax = parseInt($("maxRangeInput").value, 10);
       let min = Number.isFinite(rMin) ? rMin : 1;
       let max = Number.isFinite(rMax) ? rMax : 100;
-      if (min >= max) {
-        min = 1;
-        max = 100;
+      const LIMIT = 1000000;
+      if (min >= max || Math.abs(min) > LIMIT || Math.abs(max) > LIMIT) {
+        alert("Invalid range (min must be less than max, limit ±1,000,000). Using 1 to 100.");
+        min = 1; max = 100;
       }
       return { min, max };
     }
@@ -818,420 +648,517 @@
       return code;
     }
 
-    $("btnCreateRoom").addEventListener("click", async () => {
+    const newPlayer = () => ({
+      uid: currentUser.uid, name: playerName, secret: null, locked: false, attempts: 0,
+      revealedToOpponent: false, wonRevealClicked: false, online: true
+    });
+
+    $("btnCreateRoom").addEventListener("click", guarded(async () => {
       if (!currentUser) return;
       const range = parseRange();
-      const code = generateRoomCode();
-
+      let code = generateRoomCode();
+      for (let i = 0; i < 5; i++) {
+        const s = await get(ref(db, `rooms/${code}`));
+        if (!s.exists()) break;
+        code = generateRoomCode();
+      }
       await set(ref(db, `rooms/${code}`), {
-        code,
-        range,
-        turn: "p1",
-        status: "locking",
-        winnerRole: null,
-        winnerName: null,
-        guessedTargetRole: null,
-        lastFeedback: null,
-        players: {
-          p1: {
-            uid: currentUser.uid,
-            name: playerName,
-            secret: null,
-            locked: false,
-            attempts: 0,
-            revealedToOpponent: false,
-            wonRevealClicked: false,
-            online: true
-          },
-          p2: null
-        },
+        code, range, round: 1, turn: "p1", status: "locking",
+        winnerRole: null, winnerName: null, guessedTargetRole: null, lastFeedback: null,
+        players: { p1: newPlayer() },
         createdAt: serverTimestamp()
       });
-
       enterRoom(code, "p1");
-    });
+    }));
 
-    $("btnJoinRoom").addEventListener("click", async () => {
+    $("btnJoinRoom").addEventListener("click", guarded(async () => {
       if (!currentUser) return;
       const code = $("joinRoomCodeInput").value.trim().toUpperCase();
-      if (!code) return alert("Enter a room code.");
-
+      if (!code) { alert("Enter a room code."); return; }
       const snap = await get(ref(db, `rooms/${code}`));
-      if (!snap.exists()) return alert("Room not found.");
+      if (!snap.exists()) { alert("Room not found."); return; }
       const data = snap.val();
+      const uid = currentUser.uid;
 
       let role = null;
-      if (data.players?.p1?.uid === currentUser.uid) role = "p1";
-      else if (data.players?.p2?.uid === currentUser.uid) role = "p2";
-      else if (!data.players?.p2) role = "p2";
-      else return alert("Room is full.");
+      if (data.players && data.players.p1 && data.players.p1.uid === uid) role = "p1";
+      else if (data.players && data.players.p2 && data.players.p2.uid === uid) role = "p2";
 
-      await update(ref(db, `rooms/${code}/players/${role}`), {
-        uid: currentUser.uid,
-        name: playerName,
-        locked: data.players?.[role]?.locked || false,
-        secret: data.players?.[role]?.secret ?? null,
-        attempts: data.players?.[role]?.attempts || 0,
-        revealedToOpponent: data.players?.[role]?.revealedToOpponent || false,
-        wonRevealClicked: data.players?.[role]?.wonRevealClicked || false,
-        online: true
-      });
-
+      if (role) {
+        await update(ref(db, `rooms/${code}/players/${role}`), { name: playerName, online: true });
+      } else {
+        const res = await runTransaction(ref(db, `rooms/${code}/players/p2`), (cur) => {
+          if (cur === null) return newPlayer();
+          return undefined; // already taken -> abort
+        });
+        if (!res.committed) { alert("Room is full."); return; }
+        role = "p2";
+      }
       enterRoom(code, role);
-    });
+    }));
+
+    $("joinRoomCodeInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btnJoinRoom").click(); });
+
+    async function tryResumeRoom() {
+      let saved = null;
+      try { saved = JSON.parse(store.get("gd_resume", "null")); } catch (_) {}
+      if (!saved || !currentUser || saved.uid !== currentUser.uid) return;
+      try {
+        const snap = await get(ref(db, `rooms/${saved.code}`));
+        const d = snap.exists() ? snap.val() : null;
+        if (d && d.players && d.players[saved.role] && d.players[saved.role].uid === currentUser.uid) {
+          await update(ref(db, `rooms/${saved.code}/players/${saved.role}`), { name: playerName, online: true });
+          enterRoom(saved.code, saved.role);
+          return;
+        }
+      } catch (_) {}
+      store.del("gd_resume");
+    }
+
+    /* ---------- room lifecycle ---------- */
+    function listen(refOrQuery, cb) {
+      roomOffs.push(onValue(refOrQuery, cb));
+    }
 
     function enterRoom(code, role) {
+      cleanupRoomState();
       currentRoomCode = code;
       myRole = role;
+      timerKey = null;
+      store.set("gd_resume", JSON.stringify({ code, role, uid: currentUser.uid }));
+
       $("lobbySection").classList.add("hidden");
       $("roomSection").classList.remove("hidden");
       $("roomCodeDisplay").textContent = code;
       $("myRoleLabel").textContent = role.toUpperCase();
       $("myNameLabel").textContent = playerName;
+      $("chatMessages").innerHTML = "";
+      $("typingIndicator").textContent = "";
+      $("locationInfo").textContent = "Location not shared yet.";
+      $("btnShareLocation").textContent = "Share Location";
+      $("guessInput").value = "";
+      $("secretNumberInput").value = "";
 
       initMapOnce();
 
       const presenceRef = ref(db, `rooms/${code}/players/${role}/online`);
-      onDisconnect(presenceRef).set(false);
+      presenceDisconnect = onDisconnect(presenceRef);
+      presenceDisconnect.set(false);
       set(presenceRef, true);
 
-      if (roomUnsub) roomUnsub();
-      roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
-        if (!snap.exists()) return;
+      typingDisconnect = onDisconnect(ref(db, `typing/${code}/${role}`));
+      typingDisconnect.set(false);
+
+      listen(ref(db, `rooms/${code}`), (snap) => {
+        if (!snap.exists()) {
+          if (currentRoomCode === code) {
+            alert("This room was closed.");
+            leaveCurrentRoom().then(showLobby);
+          }
+          return;
+        }
         roomData = snap.val();
         renderRoomUI();
       });
 
-      if (chatUnsub) chatUnsub();
-      chatUnsub = onValue(ref(db, `rooms/${code}/chat`), (snap) => {
-        renderChat(snap.val() || {});
-      });
+      listen(query(ref(db, `chats/${code}`), limitToLast(100)), (snap) => renderChat(snap.val() || {}));
 
-      onValue(ref(db, `rooms/${code}/typing`), (snap) => {
+      listen(ref(db, `typing/${code}`), (snap) => {
         const typ = snap.val() || {};
-        const oppRole = myRole === "p1" ? "p2" : "p1";
-        if (typ[oppRole]) {
-          $("typingIndicator").textContent = `${roomData?.players?.[oppRole]?.name || "Opponent"} is typing...`;
-        } else {
-          $("typingIndicator").textContent = "";
-        }
+        const oppRole = other(myRole);
+        const oppName = (roomData && roomData.players && roomData.players[oppRole] && roomData.players[oppRole].name) || "Opponent";
+        $("typingIndicator").textContent = typ[oppRole] ? `${oppName} is typing...` : "";
       });
 
-      onValue(ref(db, `rooms/${code}/taunts`), (snap) => {
-        const taunts = snap.val();
-        if (!taunts) return;
-        const list = Object.values(taunts);
-        const latest = list[list.length - 1];
-        if (latest && latest.senderUid !== currentUser.uid && Date.now() - latest.ts < 3000) {
-          spawnFloatingEmoji(latest.emoji);
-          playTone(780, 0.09, "triangle");
-        }
-      });
+      const enteredAt = Date.now();
+      roomOffs.push(onChildAdded(query(ref(db, `taunts/${code}`), limitToLast(1)), (snap) => {
+        const t = snap.val();
+        if (!t || t.senderUid === currentUser.uid) return;
+        if (!t.ts || t.ts < enteredAt - 5000 || Date.now() - t.ts > 8000) return;
+        spawnFloatingEmoji(t.emoji);
+        playTone(780, 0.09, "triangle");
+      }));
 
-      onValue(ref(db, `rooms/${code}/locations`), (snap) => {
-        renderMapMarkers(snap.val() || {});
-      });
+      listen(ref(db, `locations/${code}`), (snap) => renderMapMarkers(snap.val() || {}));
     }
 
-    async function leaveCurrentRoom() {
-      if (blitzInterval) clearInterval(blitzInterval);
-      if (currentRoomCode && myRole) {
-        await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), { online: false });
+    function stopBlitz() {
+      if (blitzInterval) { clearInterval(blitzInterval); blitzInterval = null; }
+    }
+
+    function stopLocationShare(removeFromDb) {
+      if (watchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      if (locDisconnect) { locDisconnect.cancel().catch(() => {}); locDisconnect = null; }
+      if (removeFromDb && currentRoomCode && myRole) {
+        remove(ref(db, `locations/${currentRoomCode}/${myRole}`)).catch(() => {});
       }
+      const btn = $("btnShareLocation");
+      if (btn) btn.textContent = "Share Location";
+    }
+
+    function cleanupRoomState() {
+      stopBlitz();
+      timerKey = null;
+      clearTimeout(typingTimer);
+      typingOn = false;
+      roomOffs.forEach((off) => { try { off(); } catch (_) {} });
+      roomOffs = [];
+      if (presenceDisconnect) { presenceDisconnect.cancel().catch(() => {}); presenceDisconnect = null; }
+      if (typingDisconnect) { typingDisconnect.cancel().catch(() => {}); typingDisconnect = null; }
+      stopLocationShare(false);
+      Object.values(markersByRole).forEach((m) => { try { m.remove(); } catch (_) {} });
+      markersByRole = {};
       currentRoomCode = null;
       myRole = null;
       roomData = null;
     }
 
-    $("btnLeaveRoom").addEventListener("click", async () => {
-      await leaveCurrentRoom();
+    async function leaveCurrentRoom() {
+      const code = currentRoomCode;
+      const role = myRole;
+      const data = roomData;
+      if (code && role) {
+        try {
+          stopLocationShare(true);
+          await set(ref(db, `typing/${code}/${role}`), false);
+          const oppRole = other(role);
+          const oppGone = !data || !data.players || !data.players[oppRole];
+          if (role === "p1" && oppGone) {
+            await Promise.all([
+              remove(ref(db, `rooms/${code}`)),
+              remove(ref(db, `chats/${code}`)),
+              remove(ref(db, `typing/${code}`)),
+              remove(ref(db, `taunts/${code}`)),
+              remove(ref(db, `locations/${code}`))
+            ]);
+          } else {
+            await update(ref(db, `rooms/${code}/players/${role}`), { online: false });
+          }
+        } catch (e) { console.warn("Leave error:", e.message); }
+      }
+      cleanupRoomState();
+      store.del("gd_resume");
+    }
+
+    function showLobby() {
       $("roomSection").classList.add("hidden");
-      $("lobbySection").classList.remove("hidden");
-    });
+      if (currentUser) $("lobbySection").classList.remove("hidden");
+    }
 
-    $("btnCopyRoom").addEventListener("click", () => {
+    $("btnLeaveRoom").addEventListener("click", guarded(async () => {
+      await leaveCurrentRoom();
+      showLobby();
+    }));
+
+    $("btnCopyRoom").addEventListener("click", async () => {
       if (!currentRoomCode) return;
-      navigator.clipboard?.writeText(currentRoomCode);
+      try { await navigator.clipboard.writeText(currentRoomCode); } catch (_) {}
       playTone(660, 0.08);
-      alert("Room code copied: " + currentRoomCode);
+      alert("Room code: " + currentRoomCode);
     });
 
+    /* ---------- room UI ---------- */
     function renderRoomUI() {
       if (!roomData || !myRole) return;
-      const oppRole = myRole === "p1" ? "p2" : "p1";
-      const me = roomData.players?.[myRole] || {};
-      const opp = roomData.players?.[oppRole] || null;
-      const min = roomData.range?.min ?? 1;
-      const max = roomData.range?.max ?? 100;
+      const oppRole = other(myRole);
+      const players = roomData.players || {};
+      const me = players[myRole] || {};
+      const opp = players[oppRole] || null;
+      const min = roomData.range ? roomData.range.min : 1;
+      const max = roomData.range ? roomData.range.max : 100;
+      const status = roomData.status || "locking";
+      const bothLocked = Boolean(me.locked && opp && opp.locked);
+      const isMyTurn = roomData.turn === myRole;
+
+      // self-heal: both locked but status still "locking" (race) -> p1 fixes it
+      if (bothLocked && status === "locking" && myRole === "p1") {
+        update(ref(db, `rooms/${currentRoomCode}`), { status: "playing", guessedTargetRole: null }).catch(() => {});
+      }
+      const playing = status === "playing" || (bothLocked && status === "locking");
+      const won = status === "won";
 
       $("roomRangeDisplay").textContent = `${min} - ${max}`;
       $("oppNameLabel").textContent = opp ? `${opp.name} (${opp.online ? "Online" : "Offline"})` : "Waiting for opponent...";
       $("myAttemptsCount").textContent = me.attempts || 0;
 
-      $("secretStatusText").textContent = me.locked && me.secret !== null
-        ? `Locked (${me.secret})`
-        : `Choose a number between ${min} and ${max}.`;
+      const hasSecret = me.locked && me.secret !== null && me.secret !== undefined;
+      $("secretStatusText").textContent = hasSecret ? `Locked (${me.secret})` : `Choose a number between ${min} and ${max}.`;
+      $("secretNumberInput").disabled = Boolean(me.locked);
+      $("btnLockSecret").disabled = Boolean(me.locked);
 
-      const myNumberWasGuessed = roomData.guessedTargetRole === myRole;
+      const guessedMe = roomData.guessedTargetRole === myRole && !me.wonRevealClicked;
       const revealBtn = $("btnRevealMyNumber");
-      revealBtn.classList.toggle("btn-reveal-alert", Boolean(myNumberWasGuessed));
-      if (myNumberWasGuessed) {
-        revealBtn.textContent = "Number Guessed — Click to Reveal";
-        $("revealHintText").textContent = "Your number was guessed. Click to reveal.";
-      } else {
-        revealBtn.textContent = "Your Number Reveal";
-        $("revealHintText").textContent = "Reveal your secret number to the room.";
-      }
+      revealBtn.disabled = !hasSecret;
+      revealBtn.classList.toggle("btn-reveal-alert", guessedMe);
+      revealBtn.textContent = guessedMe ? "Number Guessed — Click to Reveal" : "Your Number Reveal";
+      $("revealHintText").textContent = guessedMe ? "Your number was guessed. Click to reveal." : "Reveal your secret number to the room.";
 
       const revLines = [];
-      if (roomData.players?.p1?.revealedToOpponent || roomData.players?.p1?.wonRevealClicked) {
-        revLines.push(`<strong>${escapeHtml(roomData.players.p1.name || "P1")}</strong>: <strong>${roomData.players.p1.secret}</strong>`);
-      }
-      if (roomData.players?.p2?.revealedToOpponent || roomData.players?.p2?.wonRevealClicked) {
-        revLines.push(`<strong>${escapeHtml(roomData.players.p2.name || "P2")}</strong>: <strong>${roomData.players.p2.secret}</strong>`);
-      }
+      ["p1", "p2"].forEach((r) => {
+        const p = players[r];
+        if (p && (p.revealedToOpponent || p.wonRevealClicked) && p.secret !== null && p.secret !== undefined) {
+          revLines.push(`<strong>${esc(p.name || r.toUpperCase())}</strong>: <strong>${esc(p.secret)}</strong>`);
+        }
+      });
       $("revealedBox").innerHTML = revLines.length ? revLines.join("<br/>") : "No numbers revealed yet.";
 
       const logs = roomData.guessLogs ? Object.values(roomData.guessLogs).slice(-6).reverse() : [];
       $("guessHistoryList").innerHTML = logs.length
-        ? logs.map((l) => `<div>• <strong>${escapeHtml(l.guesserName)}</strong> guessed <strong>${l.guess}</strong> → <strong>${l.direction}</strong></div>`).join("")
+        ? logs.map((l) => `<div>• <strong>${esc(l.guesserName)}</strong> guessed <strong>${esc(l.guess)}</strong> → <strong>${esc(l.direction)}</strong></div>`).join("")
         : "No guess history yet.";
 
-      const bothLocked = Boolean(me.locked && opp && opp.locked);
-      const isMyTurn = roomData.turn === myRole;
-      $("turnIndicator").textContent = bothLocked ? (isMyTurn ? "YOUR TURN" : `${opp.name}'s Turn`) : "Waiting";
+      const fb = roomData.lastFeedback;
+      $("lastFeedbackText").textContent = fb ? `Last: ${fb.guesserName} guessed ${fb.guess} → ${fb.direction}` : "No guesses yet.";
+
+      $("turnIndicator").textContent = won ? "Round over" : (playing && opp ? (isMyTurn ? "YOUR TURN" : `${opp.name}'s Turn`) : "Waiting");
+
+      const canGuess = playing && !won && isMyTurn && Boolean(opp);
+      $("guessInput").disabled = !canGuess;
+      $("btnSubmitGuess").disabled = !canGuess;
+      $("btnRematch").classList.toggle("hidden", !won);
 
       const banner = $("statusBanner");
       banner.classList.remove("alert-wrong", "alert-win");
-
-      if (roomData.status === "won") {
+      if (won) {
         banner.classList.add("alert-win");
         const iWon = roomData.winnerRole === myRole;
         banner.innerHTML = iWon
-          ? `<strong>You Won!</strong> You guessed <strong>${escapeHtml(opp?.name || "Opponent")}</strong>'s number.`
-          : `<strong>${escapeHtml(roomData.winnerName || "Opponent")}</strong> guessed your number.`;
-      } else if (roomData.lastFeedback && roomData.lastFeedback.targetRole === myRole) {
-        banner.classList.add("alert-wrong");
-        banner.innerHTML = `<strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> → <strong>${roomData.lastFeedback.direction}</strong>`;
-      } else if (roomData.lastFeedback) {
-        banner.innerHTML = `<strong>${escapeHtml(roomData.lastFeedback.guesserName)}</strong> guessed <strong>${roomData.lastFeedback.guess}</strong> → <strong>${roomData.lastFeedback.direction}</strong>`;
-      } else if (!bothLocked) {
-        banner.textContent = `Lock your number (${min}-${max}). Opponent: ${opp?.locked ? "Locked" : "Waiting"}`;
+          ? `<strong>You Won!</strong> You guessed <strong>${esc((opp && opp.name) || "Opponent")}</strong>'s number.`
+          : `<strong>${esc(roomData.winnerName || "Opponent")}</strong> guessed your number.`;
+      } else if (!playing) {
+        banner.textContent = opp
+          ? `Lock your number (${min}-${max}). Opponent: ${opp.locked ? "Locked" : "Waiting"}`
+          : "Waiting for an opponent to join. Share the room code.";
       } else {
-        banner.textContent = isMyTurn ? "Your turn to guess." : `Waiting for ${opp.name}...`;
+        const turnText = isMyTurn ? "Your turn to guess." : `Waiting for ${opp ? opp.name : "opponent"}...`;
+        if (fb && fb.targetRole === myRole) {
+          banner.classList.add("alert-wrong");
+          banner.innerHTML = `<strong>${esc(fb.guesserName)}</strong> guessed <strong>${esc(fb.guess)}</strong> → <strong>${esc(fb.direction)}</strong><br/>${turnText}`;
+        } else if (fb) {
+          banner.innerHTML = `<strong>${esc(fb.guesserName)}</strong> guessed <strong>${esc(fb.guess)}</strong> → <strong>${esc(fb.direction)}</strong><br/>${turnText}`;
+        } else {
+          banner.textContent = turnText;
+        }
       }
 
-      setupBlitzTimer(bothLocked && roomData.status === "playing", isMyTurn);
+      setupBlitzTimer(playing && !won, isMyTurn);
     }
 
     function setupBlitzTimer(active, isMyTurn) {
-      if (blitzInterval) {
-        clearInterval(blitzInterval);
-        blitzInterval = null;
-      }
+      const key = `${active}|${roomData.turn}|${roomData.round || 1}|${roomData.lastFeedback ? roomData.lastFeedback.ts || 0 : 0}|${settings.blitz}`;
+      if (key === timerKey) return;
+      timerKey = key;
+      stopBlitz();
+
       if (!settings.blitz || !active) {
         $("timerDisplay").textContent = settings.blitz ? "15s" : "OFF";
         return;
       }
-      let sec = 15;
-      $("timerDisplay").textContent = `${sec}s`;
-      blitzInterval = setInterval(async () => {
-        sec -= 1;
-        $("timerDisplay").textContent = `${Math.max(0, sec)}s`;
-        if (sec <= 0) {
-          clearInterval(blitzInterval);
-          if (isMyTurn && currentRoomCode) {
-            await update(ref(db, `rooms/${currentRoomCode}`), { turn: myRole === "p1" ? "p2" : "p1" });
-          }
+
+      const code = currentRoomCode;
+      const turnAtStart = roomData.turn;
+      const startedAt = Date.now();
+      const fireAfterMs = isMyTurn ? 15000 : 18000; // opponent acts as a backup if the player is offline
+      let fired = false;
+
+      blitzInterval = setInterval(() => {
+        const elapsed = Date.now() - startedAt;
+        $("timerDisplay").textContent = `${Math.max(0, 15 - Math.floor(elapsed / 1000))}s`;
+        if (elapsed >= fireAfterMs && !fired) {
+          fired = true;
+          stopBlitz();
+          if (!code || code !== currentRoomCode) return;
+          runTransaction(ref(db, `rooms/${code}/turn`), (cur) => {
+            if (cur === null || cur === turnAtStart) return other(turnAtStart);
+            return undefined;
+          }).catch(() => {});
         }
-      }, 1000);
+      }, 250);
     }
 
-    $("btnLockSecret").addEventListener("click", async () => {
+    /* ---------- game actions ---------- */
+    $("btnLockSecret").addEventListener("click", guarded(async () => {
       if (!currentRoomCode || !myRole || !roomData) return;
-      const min = roomData.range?.min ?? 1;
-      const max = roomData.range?.max ?? 100;
+      if (roomData.players && roomData.players[myRole] && roomData.players[myRole].locked) return;
+      const min = roomData.range ? roomData.range.min : 1;
+      const max = roomData.range ? roomData.range.max : 100;
       const num = parseInt($("secretNumberInput").value, 10);
-      if (!Number.isFinite(num) || num < min || num > max) {
-        return alert(`Enter a number between ${min} and ${max}.`);
-      }
+      if (!Number.isFinite(num) || num < min || num > max) { alert(`Enter a number between ${min} and ${max}.`); return; }
 
       await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), {
-        secret: num,
-        locked: true,
-        revealedToOpponent: false,
-        wonRevealClicked: false
+        secret: num, locked: true, revealedToOpponent: false, wonRevealClicked: false
       });
 
-      const oppRole = myRole === "p1" ? "p2" : "p1";
-      if (roomData.players?.[oppRole]?.locked) {
-        await update(ref(db, `rooms/${currentRoomCode}`), {
-          status: "playing",
-          guessedTargetRole: null,
-          winnerRole: null,
-          winnerName: null
-        });
+      // re-read fresh data so simultaneous locking cannot leave the room stuck
+      const snap = await get(ref(db, `rooms/${currentRoomCode}`));
+      const d = snap.val();
+      if (d && d.players && d.players.p1 && d.players.p1.locked && d.players.p2 && d.players.p2.locked && d.status === "locking") {
+        await update(ref(db, `rooms/${currentRoomCode}`), { status: "playing", guessedTargetRole: null, winnerRole: null, winnerName: null });
       }
       playTone(640, 0.12);
-    });
+    }));
 
-    $("btnSubmitGuess").addEventListener("click", async () => {
+    async function submitGuess() {
+      if (busyGuess) return;
       if (!currentRoomCode || !myRole || !roomData) return;
-      if (roomData.status === "won") return alert("Round already won.");
-      if (roomData.turn !== myRole) return alert("Not your turn.");
+      if (roomData.status === "won") { alert("Round already won. Press Play Again."); return; }
+      if (roomData.turn !== myRole) { alert("Not your turn."); return; }
 
-      const oppRole = myRole === "p1" ? "p2" : "p1";
-      const opp = roomData.players?.[oppRole];
-      const me = roomData.players?.[myRole];
-      if (!me?.locked || !opp?.locked || opp.secret === null) {
-        return alert("Both players must lock secret numbers first.");
+      const oppRole = other(myRole);
+      const opp = roomData.players ? roomData.players[oppRole] : null;
+      const me = roomData.players ? roomData.players[myRole] : null;
+      if (!me || !me.locked || !opp || !opp.locked || opp.secret === null || opp.secret === undefined) {
+        alert("Both players must lock secret numbers first.");
+        return;
       }
 
-      const min = roomData.range?.min ?? 1;
-      const max = roomData.range?.max ?? 100;
+      const min = roomData.range ? roomData.range.min : 1;
+      const max = roomData.range ? roomData.range.max : 100;
       const guess = parseInt($("guessInput").value, 10);
-      if (!Number.isFinite(guess) || guess < min || guess > max) {
-        return alert(`Guess must be between ${min} and ${max}.`);
-      }
+      if (!Number.isFinite(guess) || guess < min || guess > max) { alert(`Guess must be between ${min} and ${max}.`); return; }
 
-      const newAttempts = (me.attempts || 0) + 1;
-      await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), { attempts: newAttempts });
+      busyGuess = true;
+      try {
+        const newAttempts = (me.attempts || 0) + 1;
+        const exact = guess === opp.secret;
+        const direction = exact ? "EXACT MATCH" : (opp.secret > guess ? "UP" : "DOWN");
+        const feedback = { guesserName: playerName, targetRole: oppRole, guess, direction, ts: Date.now() };
+        const base = `rooms/${currentRoomCode}`;
+        const logKey = push(ref(db, `${base}/guessLogs`)).key;
 
-      if (guess === opp.secret) {
-        playTone(880, 0.25, "triangle");
-        await update(ref(db, `rooms/${currentRoomCode}`), {
-          status: "won",
-          winnerRole: myRole,
-          winnerName: playerName,
-          guessedTargetRole: oppRole,
-          lastFeedback: {
-            guesserName: playerName,
-            targetRole: oppRole,
-            guess,
-            direction: "EXACT MATCH"
-          }
-        });
-        await recordWinStat(currentUser.uid, playerName, opp.secret, newAttempts);
-      } else {
-        const direction = opp.secret > guess ? "UP" : "DOWN";
-        playTone(direction === "UP" ? 560 : 400, 0.14);
-        const feedback = {
-          guesserName: playerName,
-          targetRole: oppRole,
-          guess,
-          direction,
-          ts: Date.now()
-        };
-        await update(ref(db, `rooms/${currentRoomCode}`), {
-          turn: oppRole,
-          lastFeedback: feedback
-        });
-        await push(ref(db, `rooms/${currentRoomCode}/guessLogs`), feedback);
+        const updates = {};
+        updates[`${base}/players/${myRole}/attempts`] = newAttempts;
+        updates[`${base}/lastFeedback`] = feedback;
+        updates[`${base}/guessLogs/${logKey}`] = feedback;
+        if (exact) {
+          updates[`${base}/status`] = "won";
+          updates[`${base}/winnerRole`] = myRole;
+          updates[`${base}/winnerName`] = playerName;
+          updates[`${base}/guessedTargetRole`] = oppRole;
+        } else {
+          updates[`${base}/turn`] = oppRole;
+        }
+        await update(ref(db), updates);
+
+        if (exact) {
+          playTone(880, 0.25, "triangle");
+          await recordWinStat(currentUser.uid, playerName, opp.secret, newAttempts);
+        } else {
+          playTone(direction === "UP" ? 560 : 400, 0.14);
+        }
+        $("guessInput").value = "";
+      } finally {
+        busyGuess = false;
       }
+    }
+
+    $("btnSubmitGuess").addEventListener("click", guarded(submitGuess));
+    $("guessInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btnSubmitGuess").click(); });
+
+    $("btnRematch").addEventListener("click", guarded(async () => {
+      if (!currentRoomCode || !roomData || roomData.status !== "won") return;
+      const round = (roomData.round || 1) + 1;
+      const updates = {
+        status: "locking",
+        round,
+        turn: round % 2 === 1 ? "p1" : "p2",
+        winnerRole: null, winnerName: null, guessedTargetRole: null, lastFeedback: null, guessLogs: null
+      };
+      ["p1", "p2"].forEach((r) => {
+        updates[`players/${r}/secret`] = null;
+        updates[`players/${r}/locked`] = false;
+        updates[`players/${r}/attempts`] = 0;
+        updates[`players/${r}/revealedToOpponent`] = false;
+        updates[`players/${r}/wonRevealClicked`] = false;
+      });
+      if (!roomData.players || !roomData.players.p2) { delete updates["players/p2/secret"]; delete updates["players/p2/locked"]; delete updates["players/p2/attempts"]; delete updates["players/p2/revealedToOpponent"]; delete updates["players/p2/wonRevealClicked"]; }
+      await update(ref(db, `rooms/${currentRoomCode}`), updates);
+      $("secretNumberInput").value = "";
       $("guessInput").value = "";
-    });
+      playTone(700, 0.12);
+    }));
 
-    $("btnHintUp").addEventListener("click", () => sendHint("UP"));
-    $("btnHintDown").addEventListener("click", () => sendHint("DOWN"));
-
-    async function sendHint(dir) {
-      if (!currentRoomCode || !myRole) return;
-      playTone(dir === "UP" ? 620 : 420, 0.09);
-      await push(ref(db, `rooms/${currentRoomCode}/chat`), {
-        senderUid: currentUser.uid,
-        senderName: playerName,
-        text: `Hint: ${dir}`,
-        ts: Date.now()
+    async function sendSystemChat(text) {
+      if (!currentRoomCode || !currentUser) return;
+      await push(ref(db, `chats/${currentRoomCode}`), {
+        senderUid: currentUser.uid, senderName: playerName, text, ts: Date.now()
       });
     }
 
-    $("btnRevealMyNumber").addEventListener("click", async () => {
-      if (!currentRoomCode || !myRole || !roomData) return;
-      const mySecret = roomData.players?.[myRole]?.secret;
-      if (mySecret === null || mySecret === undefined) {
-        return alert("Lock a secret number first.");
-      }
+    $("btnHintUp").addEventListener("click", guarded(async () => { playTone(620, 0.09); await sendSystemChat("Hint: UP"); }));
+    $("btnHintDown").addEventListener("click", guarded(async () => { playTone(420, 0.09); await sendSystemChat("Hint: DOWN"); }));
 
+    $("btnRevealMyNumber").addEventListener("click", guarded(async () => {
+      if (!currentRoomCode || !myRole || !roomData) return;
+      const me = roomData.players ? roomData.players[myRole] : null;
+      if (!me || me.secret === null || me.secret === undefined) { alert("Lock a secret number first."); return; }
       const wasGuessed = roomData.guessedTargetRole === myRole;
       await update(ref(db, `rooms/${currentRoomCode}/players/${myRole}`), {
         revealedToOpponent: true,
-        wonRevealClicked: wasGuessed ? true : Boolean(roomData.players?.[myRole]?.wonRevealClicked)
+        wonRevealClicked: wasGuessed ? true : Boolean(me.wonRevealClicked)
       });
-
-      await push(ref(db, `rooms/${currentRoomCode}/chat`), {
-        senderUid: currentUser.uid,
-        senderName: playerName,
-        text: `Revealed secret number: ${mySecret}`,
-        ts: Date.now()
-      });
+      await sendSystemChat(`Revealed secret number: ${me.secret}`);
       playTone(740, 0.16);
-    });
+    }));
 
+    /* ---------- win stats ---------- */
     async function recordWinStat(uid, name, secretNumber, attempts) {
-      const statRef = ref(db, `winStats/${uid}`);
-      const snap = await get(statRef);
-      const prev = snap.val() || { uid, name, wins: 0 };
-      await set(statRef, {
-        uid,
-        name,
-        wins: (prev.wins || 0) + 1,
-        lastWinAt: new Date().toLocaleString()
-      });
-
+      await runTransaction(ref(db, `winStats/${uid}`), (cur) => ({
+        uid, name, wins: ((cur && cur.wins) || 0) + 1, lastWinAt: Date.now()
+      }));
       await push(ref(db, "recentMatches"), {
-        winnerName: name,
-        secretNumber,
-        attempts,
-        roomCode: currentRoomCode,
-        ts: Date.now()
+        winnerName: name, secretNumber, attempts, roomCode: currentRoomCode, ts: Date.now()
       });
+    }
+
+    function stopStatsListeners() {
+      statsOffs.forEach((off) => { try { off(); } catch (_) {} });
+      statsOffs = [];
     }
 
     function subscribeWinStats() {
-      if (statsUnsub) statsUnsub();
-      statsUnsub = onValue(ref(db, "winStats"), (snap) => {
+      stopStatsListeners();
+      statsOffs.push(onValue(ref(db, "winStats"), (snap) => {
         const list = Object.values(snap.val() || {}).sort((a, b) => (b.wins || 0) - (a.wins || 0));
         $("winStatsBody").innerHTML = list.length
-          ? list.map((u) => `<tr><td><strong>${escapeHtml(u.name)}</strong></td><td>${u.wins}</td><td class="muted">${escapeHtml(u.lastWinAt || "-")}</td></tr>`).join("")
+          ? list.map((u) => `<tr><td><strong>${esc(u.name)}</strong></td><td>${esc(u.wins)}</td><td class="muted">${u.lastWinAt ? esc(new Date(u.lastWinAt).toLocaleString()) : "-"}</td></tr>`).join("")
           : `<tr><td colspan="3" class="muted">No wins yet.</td></tr>`;
-      });
-
-      onValue(ref(db, "recentMatches"), (snap) => {
-        const matches = Object.values(snap.val() || {}).slice(-8).reverse();
+      }));
+      statsOffs.push(onValue(query(ref(db, "recentMatches"), limitToLast(8)), (snap) => {
+        const matches = Object.values(snap.val() || {}).reverse();
         $("recentMatchesList").innerHTML = matches.length
-          ? matches.map((m) => `<div><strong>${escapeHtml(m.winnerName)}</strong> won in <strong>${m.attempts}</strong> tries (Number: <strong>${m.secretNumber}</strong>)</div>`).join("")
+          ? matches.map((m) => `<div><strong>${esc(m.winnerName)}</strong> won in <strong>${esc(m.attempts)}</strong> tries (Number: <strong>${esc(m.secretNumber)}</strong>)</div>`).join("")
           : "No matches yet.";
-      });
+      }));
     }
 
-    let typingTimer = null;
-    $("chatInput").addEventListener("input", async () => {
+    /* ---------- chat ---------- */
+    $("chatInput").addEventListener("input", () => {
       if (!currentRoomCode || !myRole) return;
-      await set(ref(db, `rooms/${currentRoomCode}/typing/${myRole}`), true);
+      if (!typingOn) {
+        typingOn = true;
+        set(ref(db, `typing/${currentRoomCode}/${myRole}`), true).catch(() => {});
+      }
       clearTimeout(typingTimer);
       typingTimer = setTimeout(() => {
-        set(ref(db, `rooms/${currentRoomCode}/typing/${myRole}`), false);
-      }, 1200);
+        typingOn = false;
+        if (currentRoomCode && myRole) set(ref(db, `typing/${currentRoomCode}/${myRole}`), false).catch(() => {});
+      }, 1500);
     });
 
-    async function sendChatMessage() {
+    const sendChatMessage = guarded(async () => {
       const text = $("chatInput").value.trim();
       if (!text || !currentRoomCode || !currentUser) return;
-      await push(ref(db, `rooms/${currentRoomCode}/chat`), {
-        senderUid: currentUser.uid,
-        senderName: playerName,
-        text,
-        ts: Date.now()
-      });
-      await set(ref(db, `rooms/${currentRoomCode}/typing/${myRole}`), false);
       $("chatInput").value = "";
+      await sendSystemChat(text);
+      clearTimeout(typingTimer);
+      typingOn = false;
+      set(ref(db, `typing/${currentRoomCode}/${myRole}`), false).catch(() => {});
       playTone(580, 0.07);
-    }
-
-    $("btnSendChat").addEventListener("click", sendChatMessage);
-    $("chatInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendChatMessage();
     });
+    $("btnSendChat").addEventListener("click", sendChatMessage);
+    $("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChatMessage(); });
 
     function renderChat(messagesObj) {
       const box = $("chatMessages");
@@ -1240,25 +1167,21 @@
         const isMe = currentUser && m.senderUid === currentUser.uid;
         const timeStr = new Date(m.ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         return `<div class="msg ${isMe ? "me" : "them"}">
-          <div>${escapeHtml(m.text)}</div>
-          <span class="msg-meta">${escapeHtml(m.senderName || "Player")} • ${timeStr}</span>
+          <div>${esc(m.text)}</div>
+          <span class="msg-meta">${esc(m.senderName || "Player")} • ${esc(timeStr)}</span>
         </div>`;
       }).join("");
       box.scrollTop = box.scrollHeight;
     }
 
     document.querySelectorAll(".taunt-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", guarded(async () => {
         const emoji = btn.dataset.emoji;
         spawnFloatingEmoji(emoji);
         if (currentRoomCode && currentUser) {
-          await push(ref(db, `rooms/${currentRoomCode}/taunts`), {
-            senderUid: currentUser.uid,
-            emoji,
-            ts: Date.now()
-          });
+          await push(ref(db, `taunts/${currentRoomCode}`), { senderUid: currentUser.uid, emoji, ts: Date.now() });
         }
-      });
+      }));
     });
 
     function spawnFloatingEmoji(emoji) {
@@ -1269,97 +1192,147 @@
       setTimeout(() => el.remove(), 1500);
     }
 
+    /* ---------- map & live location ---------- */
     function initMapOnce() {
-      if (mapInstance || typeof L === "undefined") return;
-      mapInstance = L.map("map").setView([23.406, 88.628], 11);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "© OpenStreetMap"
-      }).addTo(mapInstance);
-      setTimeout(() => mapInstance.invalidateSize(), 200);
+      if (typeof L === "undefined") { $("locationInfo").textContent = "Map library failed to load (check internet)."; return; }
+      if (!mapInstance) {
+        mapInstance = L.map("map").setView([23.406, 88.628], 11);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", maxZoom: 19 }).addTo(mapInstance);
+      }
+      setTimeout(() => mapInstance && mapInstance.invalidateSize(), 250);
     }
 
-    $("btnShareLocation").addEventListener("click", () => {
-      if (!navigator.geolocation) return alert("Geolocation not supported.");
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const { latitude, longitude } = pos.coords;
-          $("locationInfo").textContent = `Lat: ${latitude.toFixed(5)}, Lng: ${longitude.toFixed(5)}`;
-          if (currentRoomCode && myRole) {
-            await set(ref(db, `rooms/${currentRoomCode}/locations/${myRole}`), {
-              name: playerName,
-              lat: latitude,
-              lng: longitude,
-              ts: Date.now()
-            });
-          }
-        },
-        (err) => alert("Location error: " + err.message),
-        { enableHighAccuracy: true }
-      );
-    });
+    function distanceKm(a, b) {
+      const R = 6371, toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
 
     function renderMapMarkers(locs) {
       if (!mapInstance) return;
+      const valid = {};
       Object.entries(locs).forEach(([role, loc]) => {
-        if (!Number.isFinite(loc.lat) || !Number.isFinite(loc.lng)) return;
+        if (loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lng)) valid[role] = loc;
+      });
+
+      Object.keys(markersByRole).forEach((role) => {
+        if (!valid[role]) { markersByRole[role].remove(); delete markersByRole[role]; }
+      });
+
+      let added = false;
+      Object.entries(valid).forEach(([role, loc]) => {
         if (!markersByRole[role]) {
           markersByRole[role] = L.marker([loc.lat, loc.lng]).addTo(mapInstance);
+          added = true;
         } else {
           markersByRole[role].setLatLng([loc.lat, loc.lng]);
         }
-        markersByRole[role].bindPopup(`<strong>${escapeHtml(loc.name || role)}</strong>`).openPopup();
-        mapInstance.setView([loc.lat, loc.lng], 13);
+        markersByRole[role].bindPopup(`<strong>${esc(loc.name || role.toUpperCase())}</strong>`);
       });
+
+      const pts = Object.values(valid).map((l) => [l.lat, l.lng]);
+      if (added && pts.length === 1) mapInstance.setView(pts[0], 15);
+      else if (added && pts.length > 1) mapInstance.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+
+      const roles = Object.keys(valid);
+      if (roles.length === 2) {
+        $("locationInfo").textContent = `Distance between players: ${distanceKm(valid.p1, valid.p2).toFixed(2)} km`;
+      } else if (roles.length === 1 && watchId === null) {
+        $("locationInfo").textContent = `${valid[roles[0]].name || roles[0].toUpperCase()} shared a location.`;
+      }
     }
 
-    async function checkGitHubOta() {
-      const base = (settings.otaUrl || DEFAULT_GITHUB_OTA_URL).replace(/\/+$/, "");
+    $("btnShareLocation").addEventListener("click", () => {
+      if (!currentRoomCode || !myRole) return;
+      if (watchId !== null) {
+        stopLocationShare(true);
+        $("locationInfo").textContent = "Location sharing stopped.";
+        return;
+      }
+      if (!navigator.geolocation) { alert("Geolocation not supported."); return; }
+
+      locDisconnect = onDisconnect(ref(db, `locations/${currentRoomCode}/${myRole}`));
+      locDisconnect.remove();
+      $("btnShareLocation").textContent = "Stop Sharing";
+      $("locationInfo").textContent = "Getting your location...";
+
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const now = Date.now();
+          if (now - lastLocWrite < 3000) return;
+          lastLocWrite = now;
+          const { latitude, longitude } = pos.coords;
+          $("locationInfo").textContent = `Sharing • Lat ${latitude.toFixed(5)}, Lng ${longitude.toFixed(5)}`;
+          if (currentRoomCode && myRole) {
+            set(ref(db, `locations/${currentRoomCode}/${myRole}`), { name: playerName, lat: latitude, lng: longitude, ts: now }).catch(() => {});
+          }
+        },
+        (err) => {
+          alert("Location error: " + err.message);
+          stopLocationShare(true);
+          $("locationInfo").textContent = "Location not shared.";
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 }
+      );
+    });
+
+    /* ---------- updates (GitHub Pages OTA) ---------- */
+    function setVersionText(extra) {
+      $("otaStatus").textContent = `v${APP_VERSION}${IS_DEV_BUILD ? " (dev)" : " (build " + BUILD_ID + ")"}${extra ? " • " + extra : ""}`;
+    }
+
+    async function checkForUpdate(manual) {
+      const base = (settings.otaUrl || DEFAULT_OTA_URL).replace(/\/+$/, "");
       try {
         const res = await fetch(`${base}/version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("No version.json");
         const remote = await res.json();
-        if (remote.version && remote.version !== LOCAL_VERSION) {
-          $("otaStatus").textContent = `OTA: Updating to v${remote.version}...`;
-          setTimeout(() => {
-            window.location.href = `${base}/?v=${encodeURIComponent(remote.version)}`;
-          }, 900);
+        const remoteBuild = String(remote.build || "");
+        if (IS_DEV_BUILD || !remoteBuild || remoteBuild === BUILD_ID) {
+          setVersionText("up to date");
+          return;
+        }
+        const sameOrigin = new URL(base).origin === location.origin;
+        if (sameOrigin) {
+          const tried = sessionStorage.getItem("gd_ota_tried");
+          if (tried === remoteBuild && !manual) { setVersionText("update pending"); return; }
+          sessionStorage.setItem("gd_ota_tried", remoteBuild);
+          setVersionText(`updating to build ${remoteBuild}...`);
+          setTimeout(() => { location.replace(`${location.pathname}?b=${encodeURIComponent(remoteBuild)}`); }, 800);
         } else {
-          $("otaStatus").textContent = `OTA: Sagar4200/Guess- v${LOCAL_VERSION} (Live)`;
+          setVersionText(`new build ${remoteBuild} available at ${base}`);
         }
       } catch (_) {
-        $("otaStatus").textContent = `OTA: Local v${LOCAL_VERSION}`;
+        setVersionText("offline/local");
       }
     }
 
-    $("btnCheckOta").addEventListener("click", checkGitHubOta);
-    $("btnManualOta").addEventListener("click", checkGitHubOta);
-    checkGitHubOta();
+    $("btnCheckOta").addEventListener("click", () => checkForUpdate(true));
+    $("btnManualOta").addEventListener("click", () => checkForUpdate(true));
+    setVersionText("");
+    checkForUpdate(false);
 
+    /* ---------- modals & settings ---------- */
     $("btnOpenHistory").addEventListener("click", () => $("historyModal").classList.add("open"));
     $("btnCloseHistory").addEventListener("click", () => $("historyModal").classList.remove("open"));
     $("btnOpenSettings").addEventListener("click", () => $("settingsModal").classList.add("open"));
     $("btnCloseSettings").addEventListener("click", () => $("settingsModal").classList.remove("open"));
 
-    $("settingTheme").addEventListener("change", (e) => { document.body.dataset.theme = e.target.value; });
-    $("settingFont").addEventListener("change", (e) => { document.body.dataset.font = e.target.value; });
-    $("setting3D").addEventListener("change", (e) => { document.body.dataset.3d = e.target.checked ? "on" : "off"; });
-    $("settingSound").addEventListener("change", (e) => {
-      settings.sound = e.target.checked;
-      localStorage.setItem("gd_sound", String(settings.sound));
-    });
+    $("settingTheme").addEventListener("change", (e) => { settings.theme = e.target.value; document.body.dataset.theme = settings.theme; store.set("gd_theme", settings.theme); });
+    $("settingFont").addEventListener("change", (e) => { settings.font = e.target.value; document.body.dataset.font = settings.font; store.set("gd_font", settings.font); });
+    $("setting3D").addEventListener("change", (e) => { settings.depth = e.target.checked ? "on" : "off"; document.body.dataset.depth = settings.depth; store.set("gd_depth", settings.depth); });
+    $("settingSound").addEventListener("change", (e) => { settings.sound = e.target.checked; store.set("gd_sound", settings.sound); });
     $("settingBlitz").addEventListener("change", (e) => {
       settings.blitz = e.target.checked;
-      localStorage.setItem("gd_blitz", String(settings.blitz));
+      store.set("gd_blitz", settings.blitz);
+      timerKey = null;
+      renderRoomUI();
     });
-    $("settingOtaUrl").value = settings.otaUrl;
     $("settingOtaUrl").addEventListener("change", (e) => {
-      settings.otaUrl = e.target.value.trim() || DEFAULT_GITHUB_OTA_URL;
-      localStorage.setItem("gd_ota_url", settings.otaUrl);
+      settings.otaUrl = e.target.value.trim() || DEFAULT_OTA_URL;
+      store.set("gd_ota_url", settings.otaUrl);
     });
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
   </script>
 </body>
 </html>
